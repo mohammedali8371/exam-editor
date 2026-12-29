@@ -1,0 +1,21 @@
+# أسرار المطوّر — لا تُرفع أبداً
+developer-only/
+*.keystore
+*private-key*
+*signing*.txt
+*credentials*
+.env
+# تطبيقات مرجعية وملفات أصلية — لا تُرفع
+original/
+reference-app/
+# أدوات بناء ضخمة وبيئات عمل
+android/sdk/
+android/tools/
+android/build/
+work-*/
+work-env/node_modules/
+work-env/browsers/
+# مخرجات
+*.apk
+*.zip
+screenshots/
