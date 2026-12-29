@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+(() => {
+    const parts = [];
+    window.__madrasatyEditorPage = {
+        append(part) {
+            parts.push(part);
+            return true;
+        },
+        show() {
+            const binary = atob(parts.join(""));
+            parts.length = 0;
+            const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+            const html = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+            delete window.__madrasatyEditorPage;
+            document.open();
+            document.write(html);
+            document.close();
+            return true;
+        }
+    };
+})();
+</script>

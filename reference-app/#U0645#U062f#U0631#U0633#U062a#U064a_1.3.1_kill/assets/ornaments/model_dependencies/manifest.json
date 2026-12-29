@@ -1,0 +1,1208 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "mo_v1_05_05",
+      "name": "شارة نتيجة 01",
+      "category": "result_badges",
+      "version": 1,
+      "size": [
+        360,
+        284
+      ],
+      "scaling": "ASPECT_FIT",
+      "nineSlice": [
+        0.27,
+        0.27,
+        0.27,
+        0.27
+      ],
+      "safeInsets": [
+        0.24,
+        0.26,
+        0.24,
+        0.26
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/imported_v1/mo_v1_05_05",
+      "defaultPrimary": "#0B3D82",
+      "defaultSecondary": "#F5E8CF",
+      "defaultMetal": "#D4A341",
+      "defaultText": "#FFFFFF",
+      "sourceSheet": "05_cells_badges_small_assets_A_24.png",
+      "sourceBounds": [
+        1073,
+        31,
+        1433,
+        315
+      ],
+      "sourceIndex": 5,
+      "sliceX": [
+        0,
+        0.27,
+        0.43,
+        0.57,
+        0.73,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.25,
+        0.43,
+        0.57,
+        0.75,
+        1
+      ],
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      },
+      "sha256": "166b4bed99522a9e37d896a23f69eab37bbf889fdd190dd04ebecd3c2802d7ba"
+    },
+    {
+      "id": "mo_v1_05_09",
+      "name": "زخرفة قديمة متوافقة",
+      "category": "result_badges",
+      "version": 1,
+      "size": [
+        347,
+        119
+      ],
+      "scaling": "ASPECT_FIT",
+      "nineSlice": [
+        0.27,
+        0.27,
+        0.27,
+        0.27
+      ],
+      "safeInsets": [
+        0.24,
+        0.26,
+        0.24,
+        0.26
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/imported_v1/mo_v1_05_09",
+      "defaultPrimary": "#0B3D82",
+      "defaultSecondary": "#F5E8CF",
+      "defaultMetal": "#D4A341",
+      "defaultText": "#FFFFFF",
+      "sliceX": [
+        0,
+        0.27,
+        0.43,
+        0.57,
+        0.73,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.25,
+        0.43,
+        0.57,
+        0.75,
+        1
+      ],
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      },
+      "sha256": "5863506becab039981ab6aa074f4877e0d3b0b4d912d9774c7ed2922e6594280"
+    },
+    {
+      "id": "mo_v1_06_17",
+      "name": "لوحة مجموع ونسبة 04",
+      "category": "totals",
+      "version": 1,
+      "size": [
+        391,
+        93
+      ],
+      "scaling": "ORNAMENTAL_BAND",
+      "nineSlice": [
+        0.27,
+        0.27,
+        0.27,
+        0.27
+      ],
+      "safeInsets": [
+        0.24,
+        0.39,
+        0.24,
+        0.27
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/imported_v1/mo_v1_06_17",
+      "defaultPrimary": "#0B3D82",
+      "defaultSecondary": "#F5E8CF",
+      "defaultMetal": "#D4A341",
+      "defaultText": "#302217",
+      "sourceSheet": "06_cells_badges_small_assets_B_24.png",
+      "sourceBounds": [
+        350,
+        724,
+        741,
+        817
+      ],
+      "sourceIndex": 17,
+      "sliceX": [
+        0,
+        0.27,
+        0.43,
+        0.57,
+        0.73,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.25,
+        0.43,
+        0.57,
+        0.75,
+        1
+      ],
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      },
+      "sha256": "f7bbfc61f808cc4de79c80a58cb9e0629d0b58eb8bd2c30010506b2d388e45fc"
+    },
+    {
+      "id": "mo_v2_01_01",
+      "name": "خلية إطار 01",
+      "category": "cell_shapes",
+      "version": 1,
+      "size": [
+        350,
+        244
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_01_01",
+      "defaultPrimary": "#022D8B",
+      "defaultSecondary": "#33373C",
+      "defaultMetal": "#C47C20",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "01-627707.png",
+      "sourceIndex": 1,
+      "splitFields": false,
+      "sha256": "6a450d431ae3588899b1599dfc14e1b957b23aca91870ddf88c0da2139581e60",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_01_05",
+      "name": "خلية إطار 05",
+      "category": "cell_shapes",
+      "version": 1,
+      "size": [
+        353,
+        239
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_01_05",
+      "defaultPrimary": "#2870B7",
+      "defaultSecondary": "#DDE4F2",
+      "defaultMetal": "#D7A34A",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "01-627707.png",
+      "sourceIndex": 5,
+      "splitFields": false,
+      "sha256": "2a7b7e97c7c59782f51a86c7ff4a9a28144b43002f79b8a709a834e1937c61e5",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G"
+      }
+    },
+    {
+      "id": "mo_v2_01_07",
+      "name": "خلية إطار 07",
+      "category": "cell_shapes",
+      "version": 1,
+      "size": [
+        347,
+        239
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_01_07",
+      "defaultPrimary": "#012E70",
+      "defaultSecondary": "#3F3E3A",
+      "defaultMetal": "#C67F26",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "01-627707.png",
+      "sourceIndex": 7,
+      "splitFields": false,
+      "sha256": "16ab8ef931e3ac15a16d57563d713e35529771d095ae53a92c036fb89df5972b",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_01_09",
+      "name": "خلية إطار 09",
+      "category": "cell_shapes",
+      "version": 1,
+      "size": [
+        356,
+        243
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_01_09",
+      "defaultPrimary": "#015C5C",
+      "defaultSecondary": "#0F170F",
+      "defaultMetal": "#BF7B1B",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "01-627707.png",
+      "sourceIndex": 9,
+      "splitFields": false,
+      "sha256": "017d81879df0beb924646e1dc7be8f96ab8fa755395e2d17dce2e1cb3ab88ee6",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_01_14",
+      "name": "خلية إطار 14",
+      "category": "cell_shapes",
+      "version": 1,
+      "size": [
+        355,
+        236
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_01_14",
+      "defaultPrimary": "#185DA7",
+      "defaultSecondary": "#D0DBF0",
+      "defaultMetal": "#D7A34A",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "01-627707.png",
+      "sourceIndex": 14,
+      "splitFields": false,
+      "sha256": "5628bf4c31777b60cc114cc9d2d736aa52be28c36b0bff9e665601b1288f8f47",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_03_03",
+      "name": "خلية درجة 03",
+      "category": "score_cells",
+      "version": 1,
+      "size": [
+        285,
+        282
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_03_03",
+      "defaultPrimary": "#590309",
+      "defaultSecondary": "#F1EADC",
+      "defaultMetal": "#BB893F",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "03-627773.png",
+      "sourceIndex": 3,
+      "splitFields": false,
+      "sha256": "bba4cfeb9c46e0a72d3c321fcc95fbd2f75097b610285dc8a122164c7c208f12",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_03_09",
+      "name": "خلية درجة 09",
+      "category": "score_cells",
+      "version": 1,
+      "size": [
+        282,
+        277
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_03_09",
+      "defaultPrimary": "#670208",
+      "defaultSecondary": "#F5EEDF",
+      "defaultMetal": "#B98025",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "03-627773.png",
+      "sourceIndex": 9,
+      "splitFields": false,
+      "sha256": "a6c1bf7b5b5cb50c989cf0164a7e9e0208ed9a68e0e828da8f7ac3c4c8cef989",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_03_10",
+      "name": "خلية درجة 10",
+      "category": "score_cells",
+      "version": 1,
+      "size": [
+        280,
+        277
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_03_10",
+      "defaultPrimary": "#02341D",
+      "defaultSecondary": "#E8EEDD",
+      "defaultMetal": "#B67922",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "03-627773.png",
+      "sourceIndex": 10,
+      "splitFields": false,
+      "sha256": "f5f68b5f68d20647ad27df4521a94b8bfb1f65fb8d753b6ce2403d91de06a077",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_04_01",
+      "name": "إطار خارجي 01",
+      "category": "outer_frames",
+      "version": 1,
+      "size": [
+        509,
+        318
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.18,
+        0.16,
+        0.18
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_04_01",
+      "defaultPrimary": "#012A86",
+      "defaultSecondary": "#000000",
+      "defaultMetal": "#C78631",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "04-627777.png",
+      "sourceIndex": 1,
+      "splitFields": false,
+      "sha256": "beb22613f64d10831feebe155ca7f1f66fd9b4a817f2d74cfa65e9a48df98be0",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_04_04",
+      "name": "إطار خارجي 04",
+      "category": "outer_frames",
+      "version": 1,
+      "size": [
+        510,
+        312
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.16,
+        0.18,
+        0.16,
+        0.18
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_04_04",
+      "defaultPrimary": "#022E80",
+      "defaultSecondary": "#939BAB",
+      "defaultMetal": "#D7A34A",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "04-627777.png",
+      "sourceIndex": 4,
+      "splitFields": false,
+      "sha256": "a9a2a5a293e10c8356732b8774deebb2e23c1d6af0b06c4b1881d0ff8165e601",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_05_05",
+      "name": "عنوان رئيسي 05",
+      "category": "main_titles",
+      "version": 1,
+      "size": [
+        712,
+        278
+      ],
+      "scaling": "ORNAMENTAL_BAND",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.12,
+        0.21,
+        0.12,
+        0.21
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_05_05",
+      "defaultPrimary": "#053164",
+      "defaultSecondary": "#DCE7F1",
+      "defaultMetal": "#D7A34A",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "05-627778.png",
+      "sourceIndex": 5,
+      "splitFields": false,
+      "sha256": "2b9fac55a0fe9abcd9000edca2ba6d3f5c166874d2d8b9d11fd3634157d66e90",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_06_01",
+      "name": "عنوان فرعي 01",
+      "category": "subtitles",
+      "version": 1,
+      "size": [
+        703,
+        223
+      ],
+      "scaling": "ORNAMENTAL_BAND",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.12,
+        0.21,
+        0.12,
+        0.21
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_06_01",
+      "defaultPrimary": "#011B75",
+      "defaultSecondary": "#F3F0EA",
+      "defaultMetal": "#C88C33",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "06-627780.png",
+      "sourceIndex": 1,
+      "splitFields": false,
+      "sha256": "a0434a32026b2fb4527d98dc41c8f0e9bdd5f4d67c67f555608938a3db071837",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_06_02",
+      "name": "عنوان فرعي 02",
+      "category": "subtitles",
+      "version": 1,
+      "size": [
+        726,
+        223
+      ],
+      "scaling": "ORNAMENTAL_BAND",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.12,
+        0.21,
+        0.12,
+        0.21
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_06_02",
+      "defaultPrimary": "#023E20",
+      "defaultSecondary": "#F5F3ED",
+      "defaultMetal": "#CC9032",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "06-627780.png",
+      "sourceIndex": 2,
+      "splitFields": false,
+      "sha256": "0797705305a8831724b752651f8839b9c77e1337e6a5a0c45e4d55a5b8b0445f",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_06_07",
+      "name": "عنوان فرعي 07",
+      "category": "subtitles",
+      "version": 1,
+      "size": [
+        691,
+        238
+      ],
+      "scaling": "ORNAMENTAL_BAND",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.12,
+        0.21,
+        0.12,
+        0.21
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_06_07",
+      "defaultPrimary": "#01247D",
+      "defaultSecondary": "#DBE8F4",
+      "defaultMetal": "#D7A34A",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "06-627780.png",
+      "sourceIndex": 7,
+      "splitFields": false,
+      "sha256": "d434349e3273ac42dcacae7c2c72425b0ee2d990819fa56c4c770a8ab84b64af",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G"
+      }
+    },
+    {
+      "id": "mo_v2_07_01",
+      "name": "لوحة اسم 01",
+      "category": "nameplates",
+      "version": 1,
+      "size": [
+        606,
+        323
+      ],
+      "scaling": "ORNAMENTAL_BAND",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.12,
+        0.18,
+        0.12,
+        0.18
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_07_01",
+      "defaultPrimary": "#012278",
+      "defaultSecondary": "#F4F1EB",
+      "defaultMetal": "#C99743",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "07-627775.png",
+      "sourceIndex": 1,
+      "splitFields": false,
+      "sha256": "26c8576b974972b2c27c19ec7e880c8789bc21dda23e25b0f7cb1580c60ff2c6",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v2_10_01",
+      "name": "عنوان رئيسي 07",
+      "category": "main_titles",
+      "version": 1,
+      "size": [
+        687,
+        282
+      ],
+      "scaling": "ORNAMENTAL_BAND",
+      "nineSlice": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "safeInsets": [
+        0.12,
+        0.21,
+        0.12,
+        0.21
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/modern_v2/mo_v2_10_01",
+      "defaultPrimary": "#012C75",
+      "defaultSecondary": "#F1EBDF",
+      "defaultMetal": "#C8862D",
+      "defaultText": "#17222E",
+      "sliceX": [
+        0,
+        0.23,
+        0.41,
+        0.59,
+        0.77,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.24,
+        0.42,
+        0.58,
+        0.76,
+        1
+      ],
+      "sourceSheet": "10-627771.png",
+      "sourceIndex": 1,
+      "splitFields": false,
+      "sha256": "73c6e6f0036b7cb61ac81e4bed39bfeeef218b9856d7fe6b38f098da9e7f933a",
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      }
+    },
+    {
+      "id": "mo_v83_outer_630960",
+      "name": "إطار زخرفي فيروزي",
+      "category": "outer_frames",
+      "version": 1,
+      "size": [
+        1536,
+        917
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.14,
+        0.18,
+        0.14,
+        0.18
+      ],
+      "safeInsets": [
+        0.13,
+        0.13,
+        0.13,
+        0.13
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/added_v83/mo_v83_outer_630960",
+      "defaultPrimary": "#128B98",
+      "defaultSecondary": "#F8F3E5",
+      "defaultMetal": "#CA9A3C",
+      "defaultText": "#FFFFFF",
+      "sliceX": [
+        0,
+        0.17,
+        0.37,
+        0.63,
+        0.83,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.34,
+        0.42,
+        0.58,
+        0.66,
+        1
+      ],
+      "sourceFile": "01-634626.jpg",
+      "referenceHeight": 373,
+      "masks": {
+        "primary": "pigments.png:R"
+      }
+    },
+    {
+      "id": "mo_v1_02_03",
+      "name": "إطار ملكي 11",
+      "category": "outer_frames",
+      "version": 1,
+      "size": [
+        354,
+        492
+      ],
+      "scaling": "ORNAMENTAL_FRAME",
+      "nineSlice": [
+        0.27,
+        0.27,
+        0.27,
+        0.27
+      ],
+      "safeInsets": [
+        0.23,
+        0.24,
+        0.23,
+        0.24
+      ],
+      "layers": [
+        "original"
+      ],
+      "format": "RASTER_MASKED",
+      "basePath": "ornaments/imported_v1/mo_v1_02_03",
+      "defaultPrimary": "#0B3D82",
+      "defaultSecondary": "#F5E8CF",
+      "defaultMetal": "#D4A341",
+      "defaultText": "#FFFFFF",
+      "sourceSheet": "02_outer_frames_set_B_8.png",
+      "sourceBounds": [
+        731,
+        19,
+        1085,
+        511
+      ],
+      "sourceIndex": 3,
+      "sliceX": [
+        0,
+        0.27,
+        0.43,
+        0.57,
+        0.73,
+        1
+      ],
+      "sliceY": [
+        0,
+        0.25,
+        0.43,
+        0.57,
+        0.75,
+        1
+      ],
+      "masks": {
+        "primary": "pigments.png:R",
+        "secondary": "pigments.png:G",
+        "metal": "pigments.png:B"
+      },
+      "sha256": "ed27b6ab5032cc7fa0c8e60169ef036a3b96c0e38121debe18f575500ebb227f"
+    }
+  ]
+}

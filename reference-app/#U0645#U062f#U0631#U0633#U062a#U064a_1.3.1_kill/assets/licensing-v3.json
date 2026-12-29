@@ -1,0 +1,10 @@
+{
+  "protocol": 3,
+  "endpoint": "https://comforting-puffpuff-0f3a88.netlify.app",
+  "googleWebClientId": "877964458178-k7hi1vept50spbeleorjfkd130182fok.apps.googleusercontent.com",
+  "trustedKeys": {
+    "k_6474880abf5a17a4": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE3LbiOTgTBA93aEHVDCGnQP7Akr5gomfnp8qoMyHJHHX3d9E7V9rDH5hbVbBkye9sm9cNkyvu7b3ifrC1TLHMUQ=="
+  },
+  "allowedSigningSha256": [],
+  "enforceSigningCertificate": false
+}
