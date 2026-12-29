@@ -9,7 +9,7 @@ for(const x of ['الإصدار 3.2','eagleSvg32','photo31','blank31','wm31','bc
  'قطاع المناهج والتوجيه','SECTOR OF GUIDANCE','صورة','fromSeat','toSeat','committeeSelection32'])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 3.2'),'readme 3.2');
-assert(manifest.includes('android:versionCode="16"')&&manifest.includes('android:versionName="3.4"'),'manifest 3.3');
+assert(manifest.includes('android:versionCode="17"')&&manifest.includes('android:versionName="3.5"'),'manifest 3.3');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 // منطق اللجان فعلياً
 const start=html.indexOf('function defaultTemplate');const end=html.indexOf('let pendingTemplateLogo');
