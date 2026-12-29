@@ -6,8 +6,8 @@ const manifest=fs.readFileSync(new URL('../android/project/AndroidManifest.xml',
 for(const x of ['الإصدار 3.2','tab-ministry','الشهادات الوزارية','yeMinistryFinal','cert31Html','blueCard31',
  'بيانات الطالب','الرقم المدرسي','الرقم الوطني','تاريخ ومكان الميلاد',
  'شهادة تقييم التلميذ في أعمال السنة والاختبارات المدرسية لمرحلة التعليم الأساسي',
- "STUDENT'S FINAL ASSESSMENT CERTIFICATE FOR BASIC EDUCATION STAGE",
- 'Republic of Yemen','MINISTRY OF EDUCATION','HEAD OFFICE OF EXAMS',
+ "STUDENT'S ACADEMIC CONDUCT AND FINAL EXAM EVALUATION FOR THE BASIC EDUCATION LEVEL",
+ 'Republic of Yemen','Ministry Of Education and Scientific Research','EXAMS HEAD OFFICE',
  'الجمهورية اليمنية','وزارة التربية والتعليم والبحث العلمي','الإدارة العامة للاختبارات',
  'First Semester','Second Semester','Resultant','المحصلة','الاختبار','الإجمالي',
  "Holy Qur'an",'Islamic Education','Arabic Language','English Language','Mathematics','Science','Social Studies','Behavior',
@@ -19,7 +19,7 @@ for(const x of ['الإصدار 3.2','tab-ministry','الشهادات الوزا
  "goTab('ministry')","'ministry'","noRights:true,paper:'A4'"])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 3.2'),'readme 3.2');
-assert(manifest.includes('android:versionCode="16"')&&manifest.includes('android:versionName="3.4"'),'manifest 3.3');
+assert(manifest.includes('android:versionCode="18"')&&manifest.includes('android:versionName="3.6"'),'manifest 3.3');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 // الشهادة الوزارية أول المعرض وزر النهائية يستخدمها دون حقوق
 assert(html.indexOf("CERT_TEMPLATES.unshift({id:'yeMinistryFinal'")>0,'ministry first');

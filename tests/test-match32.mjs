@@ -6,10 +6,10 @@ const manifest=fs.readFileSync(new URL('../android/project/AndroidManifest.xml',
 for(const x of ['الإصدار 3.2','eagleSvg32','photo31','blank31','wm31','bcSchool','bcClass',
  'committeeClasses32','selectedCommitteeClasses32','distributeSelectedCommittees32','arabicCompare32','classList32',
  'من أي فصول يتم التوزيع','حسب الحروف الأبجدية','تقسيم اللجان وأرقام الجلوس من الفصول المختارة',
- 'قطاع المناهج والتوجيه','SECTOR OF GUIDANCE','صورة','fromSeat','toSeat','committeeSelection32'])
+ 'قطاع المناهج وتخطيط التعليم','CURRICULUM AND EDUCATION PLANNING SECTOR','صورة','fromSeat','toSeat','committeeSelection32'])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 3.2'),'readme 3.2');
-assert(manifest.includes('android:versionCode="16"')&&manifest.includes('android:versionName="3.4"'),'manifest 3.3');
+assert(manifest.includes('android:versionCode="18"')&&manifest.includes('android:versionName="3.6"'),'manifest 3.3');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 // منطق اللجان فعلياً
 const start=html.indexOf('function defaultTemplate');const end=html.indexOf('let pendingTemplateLogo');
