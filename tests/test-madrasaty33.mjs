@@ -3,14 +3,14 @@ import fs from 'node:fs'; import assert from 'node:assert';
 const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
 const readme=fs.readFileSync(new URL('../app/اقرأني-أولاً.txt',import.meta.url),'utf8');
 const manifest=fs.readFileSync(new URL('../android/project/AndroidManifest.xml',import.meta.url),'utf8');
-for(const x of ['الإصدار 3.3','modules33','MODULES33','BOTTOM33','rights33','style33',
+for(const x of ['الإصدار 4.2','modules33','MODULES33','BOTTOM33','rights33','style33',
  'المدرسة والعام الدراسي','الكنترول واللجان','المالية والمساهمة','التحليل الذكي',
  '.xlsm','.xltx','.xltm','utf-16le','windows-1256','parseCsv33','decodeText33',
  'analyzeData33','aiAnalyze33','تحليل شامل: صفوف ومواد ومتعثرون ورسوم',
  '© جميع الحقوق محفوظة للمهندس محمد البخيتي'])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 3.3'),'readme 3.3');
-assert(manifest.includes('android:versionCode="23"')&&manifest.includes('android:versionName="4.1"'),'manifest 3.3');
+assert(manifest.includes('android:versionCode="24"')&&manifest.includes('android:versionName="4.2"'),'manifest 3.3');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 // منطق CSV: فاصلة منقوطة واقتباس
 const csvStart=html.indexOf('function parseCsv33');

@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import assert from 'node:assert';
 const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
 const readme=fs.readFileSync(new URL('../app/اقرأني-أولاً.txt',import.meta.url),'utf8');
-for(const x of ['الإصدار 2.6','openPreviewFor','pvModel','pvStaticHtml','pvAddColumn','pvDeleteColumn',
+for(const x of ['الإصدار 4.2','openPreviewFor','pvModel','pvStaticHtml','pvAddColumn','pvDeleteColumn',
   'pvAddRow','pvDeleteRow','pvMoveColumn','pvMoveRow','pvColPatch','pvToggleOrientation','pvSetFont',
   'a4Sheet','groupHead','👁️ معاينة A4','previewEdits'])
   assert(html.includes(x),x);

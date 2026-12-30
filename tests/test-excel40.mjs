@@ -1,18 +1,19 @@
-// 4.0: قبول أي نوع من ملفات الإكسل دون تعديل الشهادات أو الطير أو التصميم
+// 4.0/4.2: قبول أي نوع من ملفات الإكسل، والشهادات والقوالب الجاهزة محذوفة في 4.2
 import fs from 'node:fs';
 import assert from 'node:assert';
 
 const html = fs.readFileSync(new URL('../app/index.html', import.meta.url), 'utf8');
 const readme = fs.readFileSync(new URL('../app/اقرأني-أولاً.txt', import.meta.url), 'utf8');
 const manifest = fs.readFileSync(new URL('../android/project/AndroidManifest.xml', import.meta.url), 'utf8');
-for (const x of ['الإصدار 4.1', 'parseXlsb40', 'parseDif40', 'parseSlk40', 'parsePrn40', 'parseDbf40',
+for (const x of ['الإصدار 4.2', 'parseXlsb40', 'parseDif40', 'parseSlk40', 'parsePrn40', 'parseDbf40',
   '.xlsb', '.xlam', '.dif', '.slk', '.prn', '.dbf',
-  'الشهائد بطير مدرستي', 'حقوق المهندس محمد البخيتي المقفلة'])
+  'ملفاتي / المجلدات', '© جميع الحقوق محفوظة للمهندس محمد البخيتي'])
   assert(html.includes(x), x);
 assert(!html.includes('ملف XLSB الثنائي لا يُقرأ مباشرة'), 'XLSB لم يعد مرفوضاً');
 assert(!html.includes('.xlw')&&!html.includes('.xla,'), 'لا ادعاء دعم XLA/XLW/XLM');
-assert(readme.includes('الإصدار 4.1'), 'readme 4.1');
-assert(manifest.includes('android:versionCode="23"') && manifest.includes('android:versionName="4.1"'), 'manifest 4.1');
+assert(readme.includes('الإصدار 4.2'), 'readme 4.2');
+assert(!html.includes('CERT_TEMPLATES') && !html.includes('tab-ministry'), 'no certs/templates in 4.2');
+assert(manifest.includes('android:versionCode="24"') && manifest.includes('android:versionName="4.2"'), 'manifest 4.1');
 
 let script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
 const el = () => ({ classList: { toggle() {}, add() {}, remove() {}, contains: () => false }, style: {}, value: '',

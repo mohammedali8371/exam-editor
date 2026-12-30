@@ -1,22 +1,12 @@
-// 3.5: الشهائد كما هي دون تعديل — الشهائد وجه أول/ثاني + نموذج عمودي/أفقي + فلاتر + مشروع GitHub خاص
+// 4.2: الشهادات بوجهيها ونماذجها حُذفت كاملة؛ لا قسم ولا قوالب ولا بيانات قديمة
 import fs from 'node:fs'; import assert from 'node:assert';
 const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
 const readme=fs.readFileSync(new URL('../app/اقرأني-أولاً.txt',import.meta.url),'utf8');
 const manifest=fs.readFileSync(new URL('../android/project/AndroidManifest.xml',import.meta.url),'utf8');
-for(const x of ['الإصدار 3.6 — الشهائد والكشوف كما في مدرستي محفوظة عنصراً عنصراً','certModels34','النموذج الأول · عمودي','النموذج الثاني · أفقي',
- 'certFilters34','كل الصفوف','كل الشعب','الطلاب','العدد','certStudentRow34','رقم الجلوس',
- 'الوجه الأول','الوجه الثاني','back34Html','faces34Html','ملاحظات هامة',
- "STUDENT\\'S ACADEMIC CONDUCT AND FINAL EXAM EVALUATION FOR THE BASIC EDUCATION LEVEL",
- 'GRADES 1-8 BASIC LEVEL','Academic Year:','اسم التلميذ:','1448',
- 'أي كشط أو تعديل في هذه الوثيقة يبطلها','certModel34','certFilter34','certPick34',
- 'مستودع خاص على GitHub','noRights:true'])
-  assert(html.includes(x),x);
-assert(readme.includes('الإصدار 3.6 — الشهائد والكشوف كما في مدرستي محفوظة عنصراً عنصراً'),'readme 3.4');
-assert(manifest.includes('android:versionCode="23"')&&manifest.includes('android:versionName="4.1"'),'manifest 3.5');
+for(const x of ['certModels34','certFilters34','certStudentRow34','back34Html','faces34Html','certModel34','certTop39','__cert34','__cert39','tab-ministry','CERT_TEMPLATES','DOC_TEMPLATES','certHtml','printReadyCert','printCertificate','printFinalCertificate'])
+  assert(!html.includes(x),'removed in 4.2: '+x);
+assert(html.includes('الإصدار 4.2')&&readme.includes('الإصدار 4.2'),'4.2 markers');
+assert(manifest.includes('android:versionCode="24"')&&manifest.includes('android:versionName="4.2"'),'manifest 4.2');
+assert(html.includes('delete d.printCustoms')&&html.includes('delete d.teacherPhrase'),'migration removes old cert/template data');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
-assert(html.includes('.faces34{grid-template-columns:minmax(0,1fr) minmax(0,1fr)')&&html.includes('zoom:.198'),'وجها الشهادة جنباً إلى جنب كما في الصورة');
-console.log('cert35 OK');
-// 3.6 exact Madrasaty wording/structure additions
-for(const x of ['قطاع المناهج وتخطيط التعليم','CURRICULUM AND EDUCATION PLANNING SECTOR','Academic No.','الرقم الأكاديمي','لا يُعد الطالب ناجحاً ما لم يتم دخوله','يُدوّن اسم التلميذ رباعياً','zoom:.198','@media screen and (max-width:640px){.results30'])
-  assert(html.includes(x),x);
-console.log('cert36 OK');
+console.log('cert34 OK: certificates fully removed in 4.2');

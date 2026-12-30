@@ -3,7 +3,7 @@ import fs from 'node:fs'; import assert from 'node:assert';
 const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
 const readme=fs.readFileSync(new URL('../app/اقرأني-أولاً.txt',import.meta.url),'utf8');
 const manifest=fs.readFileSync(new URL('../android/project/AndroidManifest.xml',import.meta.url),'utf8');
-for(const x of ['الإصدار 2.9','fsLock','fsBack','enterFsLock','exitFsLock','وضع ملء الشاشة المقفل',
+for(const x of ['الإصدار 4.2','fsLock','fsBack','enterFsLock','exitFsLock','وضع ملء الشاشة المقفل',
  'openExamSheet','sheet29Add','sheet29AddImages','sheet29Table','sheet29Print','sheet29Export',
  'افتح ورقة الامتحان A4 وعدّل وأضف داخلها','أضف داخل الورقة','examBlocks','examSheet',
  'LOCK_TABS','popstate','data-rights-locked','restoreRightsLines'])

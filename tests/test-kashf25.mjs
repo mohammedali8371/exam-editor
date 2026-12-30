@@ -2,8 +2,8 @@
 import fs from 'node:fs'; import assert from 'node:assert';
 const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
 const readme=fs.readFileSync(new URL('../app/اقرأني-أولاً.txt',import.meta.url),'utf8');
-for(const x of ['الإصدار 2.5','openBuiltinPreview','openCustomPreview','previewExport','saveCustomKashf',
-  'customKashfRows','editCustomCell','syncCustomKashf','معاينة كاملة وتعديل وتصدير','مصمّم الكشوف',
+for(const x of ['الإصدار 4.2','openBuiltinPreview','openCustomPreview','previewExport','saveCustomKashf',
+  'customKashfRows','editCustomCell','syncCustomKashf','معاينة كاملة قابلة للتعديل','مصمّم الكشوف',
   "setPreviewOpt('format',this.value)"])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 2.5'),'readme 2.5');

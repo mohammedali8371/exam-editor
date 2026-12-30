@@ -26,5 +26,6 @@ const fns=new Function(html.slice(s4,e4)+';return{weightedResult,itemAnalysis,gr
 const wr=fns.weightedResult({grades:[{subject:'رياضيات شهري',score:80,max:100},{subject:'رياضيات فصلي',score:90,max:100},{subject:'رياضيات نهائي',score:100,max:100}]},{monthly:20,term:30,final:50});
 assert.equal(Math.round(wr.result),93);assert.equal(wr.label,'ممتاز');
 const ia=fns.itemAnalysis([28,15,5],30);assert.equal(ia[0].level,'سهل');assert(ia[2].level.includes('صعب'));
-for(const x of ['classesBox','timetableBox','homeworkBox','behaviorBox','weightedBox','printCertificate','printParentReport','randomStudent','startTimer','exportAllCsv','studentSearch'])assert(html.includes(x),x);
-console.log('MANAGEMENT TESTS PASSED: weighted result, item analysis, classes/timetable/homework/behavior/reports/certificates UI present');
+for(const x of ['classesBox','timetableBox','homeworkBox','behaviorBox','weightedBox','printParentReport','printResults','randomStudent','startTimer','exportAllCsv','studentSearch'])assert(html.includes(x),x);
+assert(!html.includes('printCertificate'),'no certificate printing in 4.2');
+console.log('MANAGEMENT TESTS PASSED: weighted result, item analysis, classes/timetable/homework/behavior/reports UI present, certificates removed');

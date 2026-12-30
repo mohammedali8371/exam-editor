@@ -2,11 +2,12 @@
 import fs from 'node:fs'; import assert from 'node:assert';
 const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
 const readme=fs.readFileSync(new URL('../app/اقرأني-أولاً.txt',import.meta.url),'utf8');
-for(const x of ['الإصدار 2.8','genderOverlay','pickGender','goTab','setActiveGender','switchGender',
+for(const x of ['الإصدار 4.2','genderOverlay','pickGender','goTab','setActiveGender','switchGender',
  'كشوف بنين','كشوف بنات','tab-ai','المساعد الذكي المحلي','دون إنترنت ودون سيرفر ودون أي تكلفة',
  'aiAnalyze','aiBalancedCommittees','aiSuggestedQuestions','aiCommand','committeeGenderOf',
- 'cert28','results28','saadMahsala','saadMonthly','كشف المحصلة الأولى ونصف العام','محرم','ربيع أول','واجبات','مواظبة','showHelp','showGuide','toggleEditAnywhere','شرح هذا القسم','دليل الاستخدام','data-rights-locked','restoreRightsLines','RIGHTS_LOCKED_TEXT','تذييل إضافي اختياري','سطر حقوق المطوّر الصغير أسفل كل ورقة ثابت','madrasatyBasic','madrasatySecondary','editor38Gold','editor38Final','refResultsOfficial','refResults38','officialResultsHtml','بِسْمِ اللَّهِ'])
+ 'saadMahsala','saadMonthly','كشف المحصلة الأولى ونصف العام','محرم','ربيع أول','واجبات','مواظبة','showHelp','showGuide','toggleEditAnywhere','شرح هذا القسم','دليل الاستخدام','data-rights-locked','restoreRightsLines','RIGHTS_LOCKED_TEXT','تذييل إضافي اختياري','سطر حقوق المطوّر الصغير أسفل كل ورقة ثابت'])
   assert(html.includes(x),x);
+for(const x of ['cert28','results28','madrasatyBasic','officialResultsHtml','CERT_TEMPLATES','tab-ministry'])assert(!html.includes(x),'removed in 4.2: '+x);
 assert(readme.includes('الإصدار 2.8'),'readme 2.8');
 // لا خيار «الكل» للجنس في الواجهات الأساسية
 assert(!html.includes('id="genderAllBtn"'),'no genderAllBtn');

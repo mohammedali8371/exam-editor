@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import assert from 'node:assert';
 const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
 const readme=fs.readFileSync(new URL('../app/اقرأني-أولاً.txt',import.meta.url),'utf8');
-for(const x of ['الإصدار 2.4','renderStudents','buildKashf','exportKashf','cycleAtt','addPayment','setClassFee',
+for(const x of ['الإصدار 4.2','renderStudents','buildKashf','exportKashf','cycleAtt','addPayment','setClassFee',
   'كشف غياب فصل','الرسوم والمدفوعات','اختر الصف','isAdminHeaderName','extractAdminMeta','monthlyAttendance',
   "exportKashf('pdf')","exportKashf('word')","exportKashf('excel')"])
   assert(html.includes(x),x);

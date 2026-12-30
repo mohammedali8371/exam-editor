@@ -1,15 +1,15 @@
-// 3.2: مطابقة النماذج + تقسيم اللجان باختيار الفصول أبجدياً
+// تقسيم اللجان باختيار الفصول أبجدياً (النماذج والشهادات حُذفت في 4.2)
 import fs from 'node:fs'; import assert from 'node:assert';
 const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
 const readme=fs.readFileSync(new URL('../app/اقرأني-أولاً.txt',import.meta.url),'utf8');
 const manifest=fs.readFileSync(new URL('../android/project/AndroidManifest.xml',import.meta.url),'utf8');
-for(const x of ['الإصدار 3.2','eagleSvg32','photo31','blank31','wm31','bcSchool','bcClass',
+for(const x of ['الإصدار 4.2',
  'committeeClasses32','selectedCommitteeClasses32','distributeSelectedCommittees32','arabicCompare32','classList32',
  'من أي فصول يتم التوزيع','حسب الحروف الأبجدية','تقسيم اللجان وأرقام الجلوس من الفصول المختارة',
- 'قطاع المناهج وتخطيط التعليم','CURRICULUM AND EDUCATION PLANNING SECTOR','صورة','fromSeat','toSeat','committeeSelection32'])
+ 'fromSeat','toSeat','committeeSelection32'])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 3.2'),'readme 3.2');
-assert(manifest.includes('android:versionCode="23"')&&manifest.includes('android:versionName="4.1"'),'manifest 3.3');
+assert(manifest.includes('android:versionCode="24"')&&manifest.includes('android:versionName="4.2"'),'manifest 3.3');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 // منطق اللجان فعلياً
 const start=html.indexOf('function defaultTemplate');const end=html.indexOf('let pendingTemplateLogo');
@@ -42,4 +42,5 @@ assert.equal(boys[0].fromSeat,'1001');assert.equal(boys[0].toSeat,'1002');
 assert.equal(students.find(s=>s.name==='خالد عمر').seat,'9999','غير المختار لا يمس');
 assert.equal(students.find(s=>s.name==='بشرى سامي').committee,'','غير المختارة بلا لجنة');
 assert(r.committees.every(c=>new Set(c.students.map(s=>s.gender)).size===1),'لجان منفصلة');
-console.log('match32 OK: نماذج مطابقة + لجان باختيار فصول أبجدياً بنين/بنات');
+for(const x of ['eagleSvg32','photo31','bcSchool','cert31Html','blueCard31'])assert(!html.includes(x),'removed in 4.2: '+x);
+console.log('match32 OK: لجان باختيار فصول أبجدياً بنين/بنات، والنماذج محذوفة');
