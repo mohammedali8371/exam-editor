@@ -407,7 +407,7 @@ button.gold,.modeSwitch button.on{background:linear-gradient(135deg,#bd8b25,#e2b
     <h2>🏫 قاعدة بيانات المدرسة</h2>
     <p class="mut">استورد ملف المدرسة بأي امتداد — xlsx أو xls القديم أو csv أو ods أو docx أو html أو json — وسيحلّله التطبيق ويوزّعه على جميع الأقسام: الطلاب والدرجات والحضور واللجان وأرقام الجلوس والفصول والتقارير والشهادات، ويصمّم كل شيء بحسب بنية الملف. كل صف وحده، وبنات وبنين، بلا تشويش.</p>
     <div class="steps"><span>١ اختر الملف</span><span>٢ راجع التحليل</span><span>٣ أكّد التوزيع</span><span>٤ كل صف وجنس وحده</span></div>
-    <p style="margin-top:14px"><input id="schoolFile" type="file" accept=".xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.xla,.xlw,.xlm,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv">
+    <p style="margin-top:14px"><input id="schoolFile" type="file" accept=".xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv">
     <p><button onclick="analyzeSchoolFile()">🔍 تحليل الملف</button>
     <button class="ghost" onclick="downloadSchoolTemplate()">⬇️ تنزيل قالب قاعدة مدرسة (CSV)</button>
     <button onclick="openPreviewFor('students')">👁️ معاينة A4 لكشف المدرسة</button></p>
@@ -426,7 +426,7 @@ button.gold,.modeSwitch button.on{background:linear-gradient(135deg,#bd8b25,#e2b
   <div id="tab-import" class="card hidden">
     <h2>📥 استيراد Excel الذكي</h2>
     <p>اختر أي ملف جداول: <b>xlsx أو xls القديم أو csv أو tsv أو ods أو xml/html أو docx أو json</b> من ملفاتك — يقبل التطبيق كل الصيغ ويكتشفها من محتوى الملف نفسه لا من اسمه. سيحلّل التطبيق الأوراق والعناوين تلقائياً ويوزّع البيانات: الأسئلة وخياراتها وإجاباتها ودرجاتها إلى الامتحان، وأسماء الطلاب وأرقام جلوسهم إلى الطلاب، والدرجات إلى كشف الدرجات. راجع المعاينة ثم أكّد.</p>
-    <input id="excelFile" type="file" accept=".xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.xla,.xlw,.xlm,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv">
+    <input id="excelFile" type="file" accept=".xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv">
     <p><button onclick="analyzeExcel()">تحليل الملف</button>
     <button class="ghost" onclick="downloadTemplate()">⬇️ تنزيل قالب Excel تجريبي (CSV)</button></p>
     <div id="importMsg"></div>
@@ -971,6 +971,8 @@ const ADMIN_DEFAULT = {
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(), dec=new TextDecoder();
 /* Android 7 WebView compatibility: nullish coalescing written out in full */
+function arNum(v){if(typeof v==='number')return v;var t=String(v===null||v===undefined?'':v).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[٪%]/g,'').trim();if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))t=t.replace(/,/g,'');else t=t.replace(',','.');return Number(t)}
+function elsNS(root,name){if(root.getElementsByTagNameNS)return Array.prototype.slice.call(root.getElementsByTagNameNS('*',name));return Array.prototype.slice.call(root.querySelectorAll(name))}
 let session=null; // {email,name,admin}
 let adminPrivateKey=null;
 let pendingImport=null;let pendingImages=[];let pendingImage=null;let lastMathField=null;let generatedMath=[];
@@ -1040,8 +1042,8 @@ d.customKashfs=Array.isArray(d.customKashfs)?d.customKashfs:[];
 d.previewEdits=d.previewEdits&&typeof d.previewEdits==='object'?d.previewEdits:{};
 d.students.forEach(s=>{s.grades=Array.isArray(s.grades)?s.grades:[];s.payments=Array.isArray(s.payments)?s.payments:[]});
 return d}
-function loadData(){try{return normalizeData(JSON.parse(localStorage.getItem(dataKey()))||emptyData())}catch(e){return emptyData()}}
-function saveData(d){localStorage.setItem(dataKey(),JSON.stringify(d))}
+function loadData(){var raw=null;try{raw=localStorage.getItem(dataKey());return normalizeData(JSON.parse(raw)||emptyData())}catch(e){try{if(raw)localStorage.setItem(dataKey()+'_corrupt_backup',raw)}catch(_){}return emptyData()}}
+var _saveWarned=false;function saveData(d){try{localStorage.setItem(dataKey(),JSON.stringify(d));return true}catch(e){if(!_saveWarned){_saveWarned=true;alert('تنبيه: تعذّر حفظ البيانات على الجهاز (قد تكون المساحة ممتلئة بسبب الصور). صدّر نسخة احتياطية الآن واحذف صوراً كبيرة ثم أعد المحاولة.')}return false}}
 function msg(id,text,cls){$(id).innerHTML=text?`<div class="msg ${cls||''}">${escapeHtml(text)}</div>`:''}
 function escapeHtml(s){return String((s===null||s===undefined?'':s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function copyText(t){try{await navigator.clipboard.writeText(t);alert('تم النسخ')}catch(e){prompt('انسخ يدوياً:',t)}}
@@ -1233,14 +1235,14 @@ function rowsToEntities(sheetName,rows){
         answer=options[letterMap[answer.toLowerCase()]];
       const typeRaw=cellVal(row,m.type);
       const type=/صح|خطا|خطأ|true|false/i.test(typeRaw)?'tf':options.length?'mcq':/مقالي|essay/i.test(typeRaw)?'essay':/توصيل|match/i.test(typeRaw)?'match':'short';
-      out.questions.push({text,type,options,answer,marks:Number(cellVal(row,m.marks))||1});
+      out.questions.push({text,type,options,answer,marks:arNum(cellVal(row,m.marks))||1});
     }else if(kind==='students'||kind==='grades'){
       const name=cellVal(row,m.student); if(!name){out.skipped++;continue}
       const st={name,seat:cellVal(row,m.seat),className:cellVal(row,m.className),gender:cellVal(row,m.gender),phone:cellVal(row,m.phone)};
       out.students.push(st);
       const scoreRaw=cellVal(row,m.grade!==undefined?m.grade:m.marks);
       if(scoreRaw!==''&&!isNaN(Number(scoreRaw))){
-        out.grades.push({name,seat:st.seat,subject:cellVal(row,m.subject),score:Number(scoreRaw),max:Number(cellVal(row,m.maxGrade))||100});
+        out.grades.push({name,seat:st.seat,subject:cellVal(row,m.subject),score:arNum(scoreRaw),max:arNum(cellVal(row,m.maxGrade))||100});
       }
     }else out.skipped++;
   }
@@ -1467,7 +1469,7 @@ function exportQuestionsCsv(){
 function exportStudentsCsv(){
   const d=loadData();
   const rows=[['اسم الطالب','رقم الجلوس','الصف','المجموع','من','النسبة'],
-    ...d.students.map(s=>{const gs=s.grades||[],sum=gs.reduce((a,x)=>a+x.score,0),max=gs.reduce((a,x)=>a+x.max,0);
+    ...d.students.filter(s=>typeof activeGender==='undefined'||normalizeGender(s.gender,s.name)===activeGender).map(s=>{const gs=s.grades||[],sum=gs.reduce((a,x)=>a+x.score,0),max=gs.reduce((a,x)=>a+x.max,0);
       return[s.name,s.seat,s.className,sum,max,max?Math.round(sum/max*100)+'%':'']})];
   download('الطلاب-والدرجات.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv');
 }
@@ -1607,7 +1609,7 @@ function weightedResult(student,weights){
   const parts=[[m,weights.monthly],[t,weights.term],[f,weights.final]].filter(([v])=>v!==null);
   const totalW=parts.reduce((a,[,w])=>a+Number(w||0),0);
   const result=parts.length&&totalW?parts.reduce((a,[v,w])=>a+v*Number(w||0),0)/totalW:null;
-  return{monthly:m,term:t,final:f,result,label:result===null?'':gradeLabel(result)};
+  var res=result;if(res===null){var pct=studentPct(student);res=pct}return{monthly:m,term:t,final:f,result:res,label:res===null||res===undefined?'':gradeLabel(res)};
 }
 function itemAnalysis(correctCounts,total){return correctCounts.map((c,i)=>{const p=total?c/total:0;return{index:i+1,correct:c,difficulty:p,level:p>=0.8?'سهل':p>=0.5?'متوسط':p>=0.3?'صعب':'صعب جداً — يحتاج مراجعة'}})}
 function addClass(){const name=$('clsName').value.trim();if(!name)return;const d=loadData();d.classes.push({name,subject:$('clsSubject').value,count:Number($('clsCount').value)||0});saveData(d);$('clsName').value='';renderAll()}
@@ -2053,8 +2055,8 @@ async function refreshOpenModeUi(){const on=await isOpenMode();const el=$('openM
 const SUBJECT_WORDS=['رياضيات','عربي','لغة عربية','انجليزي','إنجليزي','علوم','فيزياء','كيمياء','احياء','أحياء','اجتماعيات','اسلامية','إسلامية','قرآن','قران','حاسوب','جغرافيا','تاريخ','وطنية','فنية','بدنية','فرنسي','هندسة','جبر','نحو','ادب','أدب','بلاغة','فقه','حديث','تفسير','سيرة'];
 const EXTRA_SYN={student:['اسم الطالب رباعي','الاسم رباعي','اسماء الطلاب','أسماء الطلاب','اسم الطالب/ة','الطالبات','اسم التلميذ'],seat:['م','الرقم','رقم','تسلسل','رقم القيد','رقم الجلوس السري'],grade:['المجموع الكلي','المحصلة النهائية','النتيجة النهائية','المعدل','النسبة','المجموع العام'],monthly:['اعمال السنة','أعمال السنة','شهري','الشهري','محصلة شهرية','اختبار شهري'],term:['فصلي','الفصلي','اختبار فصلي','امتحان فصلي'],final:['نهائي','النهائي','اختبار نهائي','امتحان نهائي','اختبار آخر العام'],attendance:['الحضور والغياب','عدد ايام الغياب','ايام الغياب'],className:['الصف والشعبة','الشعبة','الصف/الشعبة','المستوى'],question:['السؤال','الفقرة','المطلوب'],answer:['الاجابة النموذجية','مفتاح الاجابة','الجواب']};
 for(const [f,list] of Object.entries(EXTRA_SYN)){SYNONYMS[f]=[...(SYNONYMS[f]||[]),...list];NORM_SYN[f]=SYNONYMS[f].map(normalizeHeader)}
-function isNumCell(v){return v!==''&&v!==null&&v!==undefined&&!isNaN(Number(String(v).replace(/[٪%]/g,'').replace(/,/g,'.').trim()))}
-function numCell(v){return Number(String(v).replace(/[٪%]/g,'').replace(/,/g,'.').trim())}
+function isNumCell(v){return v!==''&&v!==null&&v!==undefined&&String(v).trim()!==''&&!isNaN(Number(String(v).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[٪%]/g,'').replace(/,/g,'.').trim()))}
+function numCell(v){return Number(String(v).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[٪%]/g,'').replace(/,/g,'.').trim())}
 function subjectColsOf(headerRow,mapping){const used=new Set(Object.values(mapping));const cols=[];headerRow.forEach((h,i)=>{if(used.has(i))return;const n=normalizeHeader(h);if(!n)return;const hit=SUBJECT_WORDS.find(s=>n.includes(normalizeHeader(s)));if(hit)cols.push({idx:i,subject:String(h).trim()})});return cols}
 function detectSheetSmart(rows){
   let best={idx:-1,mapping:{},subjectCols:[],score:-1};
@@ -2130,19 +2132,19 @@ async function parseOds(buf){
   if(!entries['content.xml'])throw new Error('ملف ODS غير صالح');
   const doc=new DOMParser().parseFromString(dec.decode(await inflate(entries['content.xml'])),'application/xml');
   const sheets=[];
-  doc.querySelectorAll('table').forEach(t=>{
+  elsNS(doc,'table').forEach(t=>{
     const rows=[];
-    t.querySelectorAll('table-row').forEach(r=>{
+    elsNS(t,'table-row').forEach(r=>{
       const repR=Math.min(50,Number(r.getAttribute('table:number-rows-repeated')||1));
       const row=[];
-      r.querySelectorAll('table-cell,covered-table-cell').forEach(c=>{
+      elsNS(r,'table-cell').concat(elsNS(r,'covered-table-cell')).forEach(c=>{
         const repC=Math.min(50,Number(c.getAttribute('table:number-columns-repeated')||1));
-        const v=c.getAttribute('office:value')||[...c.querySelectorAll('p')].map(p=>p.textContent).join(' ');
+        const v=c.getAttribute('office:value')||elsNS(c,'p').map(p=>p.textContent).join(' ');
         for(let i=0;i<repC;i++)row.push(v);
       });
       for(let i=0;i<repR;i++)rows.push([...row]);
     });
-    sheets.push({name:t.getAttribute('table:name')||'ورقة',rows});
+    sheets.push({name:t.getAttribute('table:name')||t.getAttributeNS('urn:oasis:names:tc:opendocument:xmlns:table:1.0','name')||'ورقة',rows});
   });
   if(!sheets.length)throw new Error('لم أجد جداول في ملف ODS');
   return sheets;
@@ -2180,7 +2182,7 @@ async function parseAnyFile(f){
     const entries=await unzipEntries(buf);
     if(entries['xl/workbook.xml'])return{format:'xlsx',sheets:await parseXlsx(buf)};
     if(entries['content.xml'])return{format:'ods',sheets:await parseOds(buf)};
-    if(entries['word/document.xml']){const doc=new DOMParser().parseFromString(dec.decode(await inflate(entries['word/document.xml'])),'application/xml');const rows=[];doc.querySelectorAll('tr').forEach(tr=>{const row=[];tr.querySelectorAll('tc').forEach(tc=>row.push(tc.textContent.trim()));rows.push(row)});if(rows.length)return{format:'docx',sheets:[{name:f.name,rows}]};throw new Error('ملف Word بلا جداول')}
+    if(entries['word/document.xml']){const doc=new DOMParser().parseFromString(dec.decode(await inflate(entries['word/document.xml'])),'application/xml');const rows=[];elsNS(doc,'tr').forEach(tr=>{const row=[];elsNS(tr,'tc').forEach(tc=>row.push(elsNS(tc,'t').map(x=>x.textContent).join('').trim()||tc.textContent.trim()));rows.push(row)});if(rows.length)return{format:'docx',sheets:[{name:f.name,rows}]};throw new Error('ملف Word بلا جداول')}
     throw new Error('ملف مضغوط لا يحتوي جدولاً معروفاً');
   }
   const text=decodeTextSmart(buf);
@@ -2218,6 +2220,24 @@ function applyManualMapping(sheetIdx){
   renderImportPreview();
   msg('importMsg','أُعيد تحليل الورقة بربطك اليدوي. راجع المعاينة ثم أكّد.','good');
 }
+function importValidationReport(list){
+  var students=[],grades=[];
+  (list||[]).forEach(function(p){students=students.concat(p.students||[]);grades=grades.concat(p.grades||[])});
+  var seen={},dups=0;students.forEach(function(st){var k=String(st.name||'').trim()+'|'+String(st.className||'');if(seen[k])dups++;seen[k]=1});
+  var withGrades={};grades.forEach(function(g){withGrades[String(g.name||'').trim()]=1});
+  var missing=students.filter(function(st){return !withGrades[String(st.name||'').trim()]}).length;
+  var over=grades.filter(function(g){return Number(g.score)>Number(g.max||100)}).length;
+  var neg=grades.filter(function(g){return Number(g.score)<0}).length;
+  var boys=students.filter(function(st){return normalizeGender(st.gender,st.name)==='بنين'}).length;
+  var girls=students.length-boys;
+  var parts=['بنين: '+boys,'بنات: '+girls];
+  if(dups)parts.push('⚠️ أسماء مكررة في الصف نفسه: '+dups);
+  if(missing)parts.push('⚠️ طلاب بلا درجات: '+missing);
+  if(over)parts.push('⚠️ درجات فوق النهاية العظمى: '+over);
+  if(neg)parts.push('⚠️ درجات سالبة: '+neg);
+  if(!dups&&!missing&&!over&&!neg)parts.push('✅ لا تكرار ولا نقص ولا درجات خارج النطاق');
+  return parts.join(' | ');
+}
 function renderImportPreview(){
   const kindAr={questions:'أسئلة',students:'طلاب',grades:'طلاب ودرجات',unknown:'غير معروف — اربط الأعمدة يدوياً بالأسفل'};
   let html='<h3>معاينة التحليل الذكي</h3><table><tr><th>الورقة</th><th>النوع المكتشف</th><th>أسئلة</th><th>طلاب</th><th>درجات</th><th>صفوف متخطاة</th></tr>';
@@ -2229,6 +2249,7 @@ function renderImportPreview(){
   if(sampleS.length)html+='<p><b>أمثلة طلاب:</b> '+sampleS.map(s=>escapeHtml(s.name)).join('، ')+'</p>';
   const meta=Object.assign({},...pendingImport.map(p=>p.meta));
   if(Object.keys(meta).length)html+='<p class="mut">بيانات مكتشفة: '+escapeHtml(Object.entries(meta).map(([k,v])=>k+': '+v).join(' | '))+'</p>';
+  html+='<p class="mut"><b>تقرير التحقق قبل الحفظ:</b> '+escapeHtml(importValidationReport(pendingImport))+'</p>';
   pendingImport.forEach((p,i)=>{html+=manualMappingHtml(i,pendingRawSheets[i].rows,detectSheetSmart(pendingRawSheets[i].rows))});
   const total=pendingImport.reduce((a,p)=>a+p.questions.length+p.students.length,0);
   if(total)html+='<p><button class="ok" onclick="applyImport()">✅ تأكيد الاستيراد وتوزيع البيانات</button></p>';
@@ -3532,13 +3553,13 @@ function designPrintBody(des,d,s){
 }
 function printDesign(kind,all){
   const d=loadData(),des=currentDesign(kind);
-  const list=all?d.students:[certStudentObj(d)];
+  const list=all?d.students.filter(s=>normalizeGender(s.gender,s.name)===activeGender):[certStudentObj(d)];
   if(all&&!list.length){msg('designerMsg','أضف أو استورد الطلاب أولاً','err');return}
   doPrint(d,'',list.map(s=>designPrintBody(des,d,s)).join('<div style="page-break-after:always"></div>'),{raw:true,noRights:!!des.final,paperSetup:des.paperSetup||paperSetupFromCustom(collectControlsIntoCustom())});
 }
 function printSavedDesign(i,all){
   const d=loadData(),des=(d.designs||[])[i];if(!des)return;
-  const list=all?d.students:[certStudentObj(d)];
+  const list=all?d.students.filter(s=>normalizeGender(s.gender,s.name)===activeGender):[certStudentObj(d)];
   if(all&&!list.length){msg('designerMsg','أضف أو استورد الطلاب أولاً','err');return}
   doPrint(d,'',list.map(s=>designPrintBody(des,d,s)).join('<div style="page-break-after:always"></div>'),{raw:true,noRights:!!des.final,paperSetup:des.paperSetup||paperSetupFromCustom(collectControlsIntoCustom())});
 }
@@ -6466,8 +6487,8 @@ const AI_QUESTION_BANK={
  'إسلامية':['اذكر فضل صلاة الجماعة مع الدليل','ما حكم صيام رمضان؟ اذكر دليلاً','عدّد أركان الإسلام الخمسة','اشرح معنى الإحسان كما ورد في الحديث'],
  'إنجليزي':['Write the plural of: child, book, city','Choose the correct verb: He (go/goes) to school daily','Translate into Arabic: Knowledge is power','Write three sentences about your school']};
 function aiSuggestedQuestions(subject,className){
-  const key=Object.keys(AI_QUESTION_BANK).find(k=>String(subject||'').includes(k))||'رياضيات';
-  return{subject:key,className:className||'',questions:AI_QUESTION_BANK[key].map((text,i)=>({text,type:i%2?'essay':'short',marks:5,answer:'',options:[]}))};
+  const found=Object.keys(AI_QUESTION_BANK).find(k=>String(subject||'').includes(k));const key=found||'رياضيات';
+  return{subject:key,requestedSubject:subject||'',unknownSubject:!found,note:found?'':'تنبيه: لا بنك أسئلة محلي لمادة «'+(subject||'')+'» بعد؛ هذه أسئلة رياضيات نموذجية عدّلها قبل الاستخدام، أو أضف أسئلتك يدوياً.',className:className||'',questions:AI_QUESTION_BANK[key].map((text,i)=>({text,type:i%2?'essay':'short',marks:5,answer:'',options:[]}))};
 }
 function aiEsc(x){return escapeHtml(String((x===null||x===undefined?'':x)))}
 function aiList(items,fmt){return items.length?'<ul>'+items.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="mut">لا شيء هنا — أحسنت ✅</p>'}
@@ -8341,7 +8362,7 @@ syncGenderUi();
     };
   }
   function widenFileInputs33(){
-    var accept='.xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.xla,.xlw,.xlm,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv';
+    var accept='.xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv';
     ['schoolFile','excelFile'].forEach(function(id){var el=$(id);if(el)el.setAttribute('accept',accept)});
     var imp=$('tab-import');
     if(imp&&!$('excelFormats33')){
@@ -8921,7 +8942,7 @@ syncGenderUi();
    وتوسيع منتقي الملفات، مع التحليل والمساعد وحقوق محمد كما هي. */
 (function(){
   'use strict';
-  var ACCEPT40='.xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.xla,.xlw,.xlm,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv';
+  var ACCEPT40='.xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv';
   var ERR40={0:'#NULL!',7:'#DIV/0!',15:'#VALUE!',23:'#REF!',29:'#NAME?',36:'#NUM!',42:'#N/A',43:'#GETTING_DATA'};
   function u32(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0}
   function fmtNum40(v){
@@ -9239,7 +9260,7 @@ syncGenderUi();
           return {format:'prn',sheets:[{name:name,rows:parsePrn40(text)}]};
       }
       var out=await prevParseAny40(f);
-      if(['xlsx','xlsm','xltx','xltm','xlam','xls','xlt','xla','xlw','xlm','ods','csv','tsv'].indexOf(ext)>=0)
+      if(['xlsx','xlsm','xltx','xltm','xlam','xls','xlt','ods','csv','tsv'].indexOf(ext)>=0)
         out.format=ext;
       return out;
     };
