@@ -13,7 +13,7 @@ assert(!html.includes('ملف XLSB الثنائي لا يُقرأ مباشرة')
 assert(!html.includes('.xlw')&&!html.includes('.xla,'), 'لا ادعاء دعم XLA/XLW/XLM');
 assert(readme.includes('الإصدار 4.2'), 'readme 4.2');
 assert(!html.includes('CERT_TEMPLATES') && !html.includes('tab-ministry'), 'no certs/templates in 4.2');
-assert(manifest.includes('android:versionCode="24"') && manifest.includes('android:versionName="4.2"'), 'manifest 4.1');
+assert(manifest.includes('android:versionCode="25"') && manifest.includes('android:versionName="4.3"'), 'manifest 4.1');
 
 let script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
 const el = () => ({ classList: { toggle() {}, add() {}, remove() {}, contains: () => false }, style: {}, value: '',

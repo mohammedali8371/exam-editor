@@ -6,7 +6,7 @@ const manifest=fs.readFileSync(new URL('../android/project/AndroidManifest.xml',
 for(const x of ['tab-ministry','الشهادات الوزارية','yeMinistryFinal','cert31Html','blueCard31','minPreviewFs','minPrint','__ministry31',"goTab('ministry')"])
   assert(!html.includes(x),'removed in 4.2: '+x);
 assert(html.includes('الإصدار 4.2')&&readme.includes('الإصدار 4.2'),'4.2 markers');
-assert(manifest.includes('android:versionCode="24"')&&manifest.includes('android:versionName="4.2"'),'manifest 4.2');
+assert(manifest.includes('android:versionCode="25"')&&manifest.includes('android:versionName="4.3"'),'manifest 4.2');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 // الكشوف المولدة من بيانات المعلم باقية
 for(const x of ['buildKashf','printResults','tab-kashf'])assert(html.includes(x),x);

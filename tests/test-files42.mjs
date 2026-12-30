@@ -11,7 +11,7 @@ for(const x of ['tab-ministry','CERT_TEMPLATES','DOC_TEMPLATES','certHtml','docT
 for(const x of ['الإصدار 4.2','tab-files','ملفاتي / المجلدات','smartTeacher42','robot42','إحصائيات سريعة'])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 4.2'),'readme 4.2');
-assert(manifest.includes('android:versionCode="24"')&&manifest.includes('android:versionName="4.2"'),'manifest 4.2');
+assert(manifest.includes('android:versionCode="25"')&&manifest.includes('android:versionName="4.3"'),'manifest 4.2');
 assert(manifest.includes('android:minSdkVersion="24"'),'Android 7 minimum');
 
 // استخراج منطق المجلدات النقي وتجربته

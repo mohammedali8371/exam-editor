@@ -6,5 +6,5 @@ for(const x of ['certTop39','merge37Note','CERT_TEMPLATES','DOC_TEMPLATES','tab-
   assert(!html.includes(x),'removed/absent in 4.2: '+x);
 for(const x of ['الإصدار 4.2','ملفاتي / المجلدات','المساعد الذكي','© جميع الحقوق محفوظة للمهندس محمد البخيتي'])
   assert(html.includes(x),x);
-assert(manifest.includes('android:versionCode="24"')&&manifest.includes('android:versionName="4.2"'),'manifest 4.2');
+assert(manifest.includes('android:versionCode="25"')&&manifest.includes('android:versionName="4.3"'),'manifest 4.2');
 console.log('merge39 OK: no reference templates in 4.2');

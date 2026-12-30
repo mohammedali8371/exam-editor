@@ -9,7 +9,7 @@ for(const x of ['الإصدار 4.2',
  'fromSeat','toSeat','committeeSelection32'])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 3.2'),'readme 3.2');
-assert(manifest.includes('android:versionCode="24"')&&manifest.includes('android:versionName="4.2"'),'manifest 3.3');
+assert(manifest.includes('android:versionCode="25"')&&manifest.includes('android:versionName="4.3"'),'manifest 3.3');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 // منطق اللجان فعلياً
 const start=html.indexOf('function defaultTemplate');const end=html.indexOf('let pendingTemplateLogo');

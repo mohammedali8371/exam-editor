@@ -6,7 +6,7 @@ const manifest=fs.readFileSync(new URL('../android/project/AndroidManifest.xml',
 for(const x of ['certModels34','certFilters34','certStudentRow34','back34Html','faces34Html','certModel34','certTop39','__cert34','__cert39','tab-ministry','CERT_TEMPLATES','DOC_TEMPLATES','certHtml','printReadyCert','printCertificate','printFinalCertificate'])
   assert(!html.includes(x),'removed in 4.2: '+x);
 assert(html.includes('الإصدار 4.2')&&readme.includes('الإصدار 4.2'),'4.2 markers');
-assert(manifest.includes('android:versionCode="24"')&&manifest.includes('android:versionName="4.2"'),'manifest 4.2');
+assert(manifest.includes('android:versionCode="25"')&&manifest.includes('android:versionName="4.3"'),'manifest 4.2');
 assert(html.includes('delete d.printCustoms')&&html.includes('delete d.teacherPhrase'),'migration removes old cert/template data');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 console.log('cert34 OK: certificates fully removed in 4.2');
