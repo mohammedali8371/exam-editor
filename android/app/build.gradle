@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.mohammedalbakhti.exameditor'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.mohammedalbakhti.exameditor'
+        minSdk 24
+        targetSdk 34
+        versionCode 23
+        versionName '4.1'
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile '../project/AndroidManifest.xml'
+            java.srcDirs = ['../project/src']
+            res.srcDirs = ['../project/res']
+            assets.srcDirs = ['../project/assets']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.register('syncWebApp', Copy) {
+    from(rootProject.file('../app/index.html'))
+    into(rootProject.file('project/assets/www'))
+    rename { 'index.html' }
+}
+tasks.named('preBuild').configure { dependsOn('syncWebApp') }
