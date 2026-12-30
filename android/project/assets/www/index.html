@@ -384,7 +384,7 @@ table.a4Grid tr:nth-child(even) td{background:#fbfbf7}
     <h2>🏫 قاعدة بيانات المدرسة</h2>
     <p class="mut">استورد ملف المدرسة بأي امتداد — xlsx أو xls القديم أو csv أو ods أو docx أو html أو json — وسيحلّله التطبيق ويوزّعه على جميع الأقسام: الطلاب والدرجات والحضور واللجان وأرقام الجلوس والفصول والتقارير والشهادات، ويصمّم كل شيء بحسب بنية الملف. كل صف وحده، وبنات وبنين، بلا تشويش.</p>
     <div class="steps"><span>١ اختر الملف</span><span>٢ راجع التحليل</span><span>٣ أكّد التوزيع</span><span>٤ كل صف وجنس وحده</span></div>
-    <p style="margin-top:14px"><input id="schoolFile" type="file" accept=".xlsx,.xlsm,.xltx,.xltm,.xls,.xlt,.csv,.tsv,.txt,.ods,.xml,.html,.htm,.json,.docx,.xlsb,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,text/csv"></p>
+    <p style="margin-top:14px"><input id="schoolFile" type="file" accept=".xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.xla,.xlw,.xlm,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv">
     <p><button onclick="analyzeSchoolFile()">🔍 تحليل الملف</button>
     <button class="ghost" onclick="downloadSchoolTemplate()">⬇️ تنزيل قالب قاعدة مدرسة (CSV)</button>
     <button onclick="openPreviewFor('students')">👁️ معاينة A4 لكشف المدرسة</button></p>
@@ -403,7 +403,7 @@ table.a4Grid tr:nth-child(even) td{background:#fbfbf7}
   <div id="tab-import" class="card hidden">
     <h2>📥 استيراد Excel الذكي</h2>
     <p>اختر أي ملف جداول: <b>xlsx أو xls القديم أو csv أو tsv أو ods أو xml/html أو docx أو json</b> من ملفاتك — يقبل التطبيق كل الصيغ ويكتشفها من محتوى الملف نفسه لا من اسمه. سيحلّل التطبيق الأوراق والعناوين تلقائياً ويوزّع البيانات: الأسئلة وخياراتها وإجاباتها ودرجاتها إلى الامتحان، وأسماء الطلاب وأرقام جلوسهم إلى الطلاب، والدرجات إلى كشف الدرجات. راجع المعاينة ثم أكّد.</p>
-    <input id="excelFile" type="file" accept=".xlsx,.xlsm,.xltx,.xltm,.xls,.xlt,.csv,.tsv,.txt,.ods,.xml,.html,.htm,.json,.docx,.xlsb,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,text/csv">
+    <input id="excelFile" type="file" accept=".xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.xla,.xlw,.xlm,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv">
     <p><button onclick="analyzeExcel()">تحليل الملف</button>
     <button class="ghost" onclick="downloadTemplate()">⬇️ تنزيل قالب Excel تجريبي (CSV)</button></p>
     <div id="importMsg"></div>
@@ -871,7 +871,7 @@ table.a4Grid tr:nth-child(even) td{background:#fbfbf7}
       <button class="waBtn" onclick="openWhatsApp('+967770256885')">💬 واتساب الرقم الثاني</button>
       <button class="ghost" onclick="copyText('+967770256885')">نسخ الرقم</button></p>
     </div>
-    <p class="mut" style="text-align:center">الإصدار 3.9 — الشهائد بطير مدرستي وتنظيمها كما في صور محمد تماماً: ترويسة كحلية «الشهائد» ونموذجان وفلاتر وقائمة طالب مدمجة ووجهان بالخلفية النعناعية وطير كبير علامة مائية وبطاقة بيانات الطالب، دون أي تعديل أو تصميم من عندنا؛ الإضافات فقط قبول جميع صيغ الملفات والتحليل والمساعد الذكي وحقوق المهندس محمد البخيتي المقفلة. (الإصدار 3.8 — الشهائد حق تطبيق مدرستي نفسه لا حق تطبيقنا: شهادات وكشوف وقوالب مدرستي كما هي محفوظة دون أي تعديل أو تصميم من عندنا، وحُذفت كل قوالبنا من المعرض؛ الإضافات فقط قبول جميع صيغ الملفات والتحليل والمساعد الذكي وحقوق المهندس محمد البخيتي المقفلة. (الإصدار 3.7 — دمج التطبيقين: مدرستي أساساً كاملاً بملفات قوالبها وكل شيء كما هي، دون أي تصميم أو قالب من عندنا؛ الإضافات فقط قبول جميع صيغ الملفات والتحليل والمساعد الذكي وحقوق المهندس محمد البخيتي المقفلة. (الإصدار 3.6 — الشهائد والكشوف كما في مدرستي محفوظة عنصراً عنصراً: الوجه الأول والثاني والنموذج العمودي والأفقي بالنصوص والترتيب والألوان والأحجام والخطوط نفسها، والكشوف بشبكتها وترويستها الرسمية، دون لمسة تصميمية من عندنا؛ الإضافات فقط قبول جميع صيغ الملفات والتحليل والمساعد الذكي وحقوق المهندس محمد البخيتي المقفلة، والمشروع يُدار في مستودع خاص على GitHub. (الإصدار 3.3 — منظومة مدرسية متكاملة بهوية مختلفة: أقسام المدرسة والعام الدراسي والطلاب والامتحانات والكنترول واللجان والدرجات والنتائج والشهادات والبطاقات ومصمم النماذج والطباعة والمعلمين والجداول والمالية والمساهمة، والتغيير في الواجهة مقصور على الأيقونات وألوانها وأماكنها وأسمائها بألوان بترولية وذهبية ورملية وتنقل سفلي جديد، وحقوق المهندس محمد البخيتي ظاهرة ومقفلة وأُبعدت أي حقوق أو أسماء سابقة. لم تُضف أو تُغيّر المعاينة أو فصل بنين وبنات أو التعديل بالضغط في هذا الإصدار. أُصلح استيراد Excel ليقبل XLSX وXLSM وXLTX وXLTM وXLS القديم وCSV وTSV وTXT وODS وXML وHTML وDOCX وJSON من محتوى الملف، مع فك UTF-16 وWindows-1256 واكتشاف الفواصل، ثم التحليل والتوزيع على الأقسام وبنين وبنات. وأُضيف تحليل شامل محلي للصفوف والمواد والمتعثرين والأوائل والرسوم والتوصيات دون إنترنت، وقسم مساعد ذكي يعدّل الكشوف بأمر المعلم بالعربي (مثال: الطالب الذي تنقصه 15 درجة للنجاح أضف له 15 درجة) فيوزعها على مواده الضعيفة دون تجاوز الحد الأقصى، مع معاينة قبل التنفيذ وتراجع وكشف متعثرين منظم بالصف والمجموع والمواد. (الإصدار 3.2 — مطابقة النماذج تماماً وتقسيم اللجان باختيار الفصول: أُعيد ضبط الشهادة الوزارية وبطاقة بيانات الطالب وكشوف النتائج والمحصلة وشهادات التقدير عنصراً عنصراً كما داخل التطبيقين المرجعيين والنماذج الورقية (طير جمهوري مرسوم وعلامة مائية، ترويسة عربي/إنجليزي بخطوط صغيرة، مربع صورة، صفوف فارغة، اعتمادات منفصلة، بطاقة عريضة بنفس النسب والألوان، كشف أبيض بشبكة رفيعة وترويسة بلا صناديق)، بأصول مرسومة CSS/SVG دون نسخ صور محمية. وتقسيم اللجان وأرقام الجلوس: اختر بنفسك من أي فصول يتم التوزيع (اختيار متعدد)، فيُرتَّب البنين منفصلين والبنات منفصلات حسب الحروف الأبجدية العربية، وتُعطى أرقام جلوس متسلسلة، وتُقسَّم اللجان بسعة تضبطها مع بيان من رقم إلى رقم لكل لجنة. (الإصدار 3.1 — الشهادات الوزارية وبطاقة الطالب الزرقاء وأسلوب التطبيقين المرجعيين: قسم «الشهادات الوزارية» فيه الشهادة النهائية الوزارية بنفس الشكل والحجم والنصوص والخط (تقييم التلميذ، عربي/إنجليزي، طير جمهوري، فصل أول/ثاني محصلة واختبار، مجموع بالأرقام والحروف، نسبة وتقدير وترتيب، اعتمادات وتوقيعات) دون سطر حقوق، وبطاقة بيانات الطالب الزرقاء بنفس الحجم والشكل، وواجهات وتنقّل وأقسام التطبيق كله بالأسلوب الرسمي بأصول مرسومة، مع بقاء ميزاتنا الإضافية والحقوق المقفلة وفصل بنين/بنات. (الإصدار 3.0 — النماذج الرسمية للجمهورية: شهادات ونتائج بنفس أشكال وبنى النماذج الرسمية المستخدمة في الجمهورية (ترويسة ثلاثية مؤطرة، إطار مزدوج بزخارف زوايا، وسام وختم، جداول نتائج ومحصلة وبطاقة نتيجة طالب) وهي القوالب الافتراضية للشهادات والنتائج. (الإصدار 2.9 — وضع ملء الشاشة المقفل: عند المعاينة أو التعديل أو دخول أي قسم تصميم تظهر الورقة ملء الشاشة وحدها ويختفي كل شيء آخر ولا يظهر إلا بعد الرجوع خطوة أو الخروج بزر رجوع واضح، ومحرر الاختبارات يفتح ورقة A4 نفسها ويضيف من داخلها أسئلة بأنواعها وجداول وصوراً ونصوصاً مع حفظ تلقائي وطباعة وتصدير. (الإصدار 2.8 — فصل صارم: بنين وبنات، عند دخول أي قسم تختار بنين أو بنات أولاً فيفتح كشوف ذلك الصنف فقط ويبقى اختيارك ثابتاً مع زر تبديل واضح، واللجان منفصلة، ومساعد ذكي محلي يحلّل البيانات ويقترح وينبّه دون إنترنت أو سيرفر أو تكلفة.) يعمل محلياً بالكامل دون إنترنت أو سيرفر، وبياناتك محفوظة على جهازك فقط. (الإصدار 2.7: معاينة A4 والتعديل بالضغط على أي مربع في جميع الأقسام بلا استثناء، شهادات شكر وتقدير فاخرة بأساليب متنوعة وعبارات جاهزة، قوالب مرجعية كاملة (مناداة/كنترول/لجان/بطاقة تقدم/أعمال سنة/مساهمة/رصد)، وورقة امتحان يمنية رسمية بترويسة ثلاثية وأنواع أسئلة كاملة وجدول توزيع درجات. بعد الإصدار 2.6: زر معاينة في كل قسم يفتح الكشف بورقة A4 رسمية ملونة المجموعات قابلة للتعديل الحر من نفسها — مربعات وعناوين وصفوف وأعمدة وألوان ودمج عناوين وخط واتجاه — بعد الإصدار 2.5 معاينة كاملة وتعديل وتصدير ومصمّم الكشوف المتزامن، والإصدار 2.4 الكشوف الرسمية، والإصدار 2.3 معرض القوالب.))</p>
+    <p class="mut" style="text-align:center">الإصدار 4.0 — مدرستي كما هي دون تعديل الشهادات أو الطير أو أي تصميم؛ التعديل فقط قبول أي نوع من ملفات الإكسل بما فيها XLSB وXLAM وXLA وXLW وDIF وSLK وPRN وDBF وBIFF5، مع التحليل والمساعد الذكي وحقوق المهندس محمد البخيتي المقفلة. (الإصدار 3.9 — الشهائد بطير مدرستي وتنظيمها كما في صور محمد تماماً: ترويسة كحلية «الشهائد» ونموذجان وفلاتر وقائمة طالب مدمجة ووجهان بالخلفية النعناعية وطير كبير علامة مائية وبطاقة بيانات الطالب، دون أي تعديل أو تصميم من عندنا؛ الإضافات فقط قبول جميع صيغ الملفات والتحليل والمساعد الذكي وحقوق المهندس محمد البخيتي المقفلة. (الإصدار 3.8 — الشهائد حق تطبيق مدرستي نفسه لا حق تطبيقنا: شهادات وكشوف وقوالب مدرستي كما هي محفوظة دون أي تعديل أو تصميم من عندنا، وحُذفت كل قوالبنا من المعرض؛ الإضافات فقط قبول جميع صيغ الملفات والتحليل والمساعد الذكي وحقوق المهندس محمد البخيتي المقفلة. (الإصدار 3.7 — دمج التطبيقين: مدرستي أساساً كاملاً بملفات قوالبها وكل شيء كما هي، دون أي تصميم أو قالب من عندنا؛ الإضافات فقط قبول جميع صيغ الملفات والتحليل والمساعد الذكي وحقوق المهندس محمد البخيتي المقفلة. (الإصدار 3.6 — الشهائد والكشوف كما في مدرستي محفوظة عنصراً عنصراً: الوجه الأول والثاني والنموذج العمودي والأفقي بالنصوص والترتيب والألوان والأحجام والخطوط نفسها، والكشوف بشبكتها وترويستها الرسمية، دون لمسة تصميمية من عندنا؛ الإضافات فقط قبول جميع صيغ الملفات والتحليل والمساعد الذكي وحقوق المهندس محمد البخيتي المقفلة، والمشروع يُدار في مستودع خاص على GitHub. (الإصدار 3.3 — منظومة مدرسية متكاملة بهوية مختلفة: أقسام المدرسة والعام الدراسي والطلاب والامتحانات والكنترول واللجان والدرجات والنتائج والشهادات والبطاقات ومصمم النماذج والطباعة والمعلمين والجداول والمالية والمساهمة، والتغيير في الواجهة مقصور على الأيقونات وألوانها وأماكنها وأسمائها بألوان بترولية وذهبية ورملية وتنقل سفلي جديد، وحقوق المهندس محمد البخيتي ظاهرة ومقفلة وأُبعدت أي حقوق أو أسماء سابقة. لم تُضف أو تُغيّر المعاينة أو فصل بنين وبنات أو التعديل بالضغط في هذا الإصدار. أُصلح استيراد Excel ليقبل XLSX وXLSM وXLTX وXLTM وXLS القديم وCSV وTSV وTXT وODS وXML وHTML وDOCX وJSON من محتوى الملف، مع فك UTF-16 وWindows-1256 واكتشاف الفواصل، ثم التحليل والتوزيع على الأقسام وبنين وبنات. وأُضيف تحليل شامل محلي للصفوف والمواد والمتعثرين والأوائل والرسوم والتوصيات دون إنترنت، وقسم مساعد ذكي يعدّل الكشوف بأمر المعلم بالعربي (مثال: الطالب الذي تنقصه 15 درجة للنجاح أضف له 15 درجة) فيوزعها على مواده الضعيفة دون تجاوز الحد الأقصى، مع معاينة قبل التنفيذ وتراجع وكشف متعثرين منظم بالصف والمجموع والمواد. (الإصدار 3.2 — مطابقة النماذج تماماً وتقسيم اللجان باختيار الفصول: أُعيد ضبط الشهادة الوزارية وبطاقة بيانات الطالب وكشوف النتائج والمحصلة وشهادات التقدير عنصراً عنصراً كما داخل التطبيقين المرجعيين والنماذج الورقية (طير جمهوري مرسوم وعلامة مائية، ترويسة عربي/إنجليزي بخطوط صغيرة، مربع صورة، صفوف فارغة، اعتمادات منفصلة، بطاقة عريضة بنفس النسب والألوان، كشف أبيض بشبكة رفيعة وترويسة بلا صناديق)، بأصول مرسومة CSS/SVG دون نسخ صور محمية. وتقسيم اللجان وأرقام الجلوس: اختر بنفسك من أي فصول يتم التوزيع (اختيار متعدد)، فيُرتَّب البنين منفصلين والبنات منفصلات حسب الحروف الأبجدية العربية، وتُعطى أرقام جلوس متسلسلة، وتُقسَّم اللجان بسعة تضبطها مع بيان من رقم إلى رقم لكل لجنة. (الإصدار 3.1 — الشهادات الوزارية وبطاقة الطالب الزرقاء وأسلوب التطبيقين المرجعيين: قسم «الشهادات الوزارية» فيه الشهادة النهائية الوزارية بنفس الشكل والحجم والنصوص والخط (تقييم التلميذ، عربي/إنجليزي، طير جمهوري، فصل أول/ثاني محصلة واختبار، مجموع بالأرقام والحروف، نسبة وتقدير وترتيب، اعتمادات وتوقيعات) دون سطر حقوق، وبطاقة بيانات الطالب الزرقاء بنفس الحجم والشكل، وواجهات وتنقّل وأقسام التطبيق كله بالأسلوب الرسمي بأصول مرسومة، مع بقاء ميزاتنا الإضافية والحقوق المقفلة وفصل بنين/بنات. (الإصدار 3.0 — النماذج الرسمية للجمهورية: شهادات ونتائج بنفس أشكال وبنى النماذج الرسمية المستخدمة في الجمهورية (ترويسة ثلاثية مؤطرة، إطار مزدوج بزخارف زوايا، وسام وختم، جداول نتائج ومحصلة وبطاقة نتيجة طالب) وهي القوالب الافتراضية للشهادات والنتائج. (الإصدار 2.9 — وضع ملء الشاشة المقفل: عند المعاينة أو التعديل أو دخول أي قسم تصميم تظهر الورقة ملء الشاشة وحدها ويختفي كل شيء آخر ولا يظهر إلا بعد الرجوع خطوة أو الخروج بزر رجوع واضح، ومحرر الاختبارات يفتح ورقة A4 نفسها ويضيف من داخلها أسئلة بأنواعها وجداول وصوراً ونصوصاً مع حفظ تلقائي وطباعة وتصدير. (الإصدار 2.8 — فصل صارم: بنين وبنات، عند دخول أي قسم تختار بنين أو بنات أولاً فيفتح كشوف ذلك الصنف فقط ويبقى اختيارك ثابتاً مع زر تبديل واضح، واللجان منفصلة، ومساعد ذكي محلي يحلّل البيانات ويقترح وينبّه دون إنترنت أو سيرفر أو تكلفة.) يعمل محلياً بالكامل دون إنترنت أو سيرفر، وبياناتك محفوظة على جهازك فقط. (الإصدار 2.7: معاينة A4 والتعديل بالضغط على أي مربع في جميع الأقسام بلا استثناء، شهادات شكر وتقدير فاخرة بأساليب متنوعة وعبارات جاهزة، قوالب مرجعية كاملة (مناداة/كنترول/لجان/بطاقة تقدم/أعمال سنة/مساهمة/رصد)، وورقة امتحان يمنية رسمية بترويسة ثلاثية وأنواع أسئلة كاملة وجدول توزيع درجات. بعد الإصدار 2.6: زر معاينة في كل قسم يفتح الكشف بورقة A4 رسمية ملونة المجموعات قابلة للتعديل الحر من نفسها — مربعات وعناوين وصفوف وأعمدة وألوان ودمج عناوين وخط واتجاه — بعد الإصدار 2.5 معاينة كاملة وتعديل وتصدير ومصمّم الكشوف المتزامن، والإصدار 2.4 الكشوف الرسمية، والإصدار 2.3 معرض القوالب.))</p>
     <p class="mut" style="text-align:center">تظهر حقوق المطوّر وأرقام التواصل بخط صغير جداً أسفل كل ورقة وكشف يصنعه التطبيق، عدا الشهادات النهائية.</p>
     <div class="waBox" style="background:linear-gradient(160deg,#fffbeb,#fef3c7);border-color:#f5c542">
       <div style="font-size:19px;font-weight:900">⬆️ التحديث دون حذف — حساباتك وعملك محفوظة</div>
@@ -2666,7 +2666,18 @@ analyzeExcel=async function(){
     return strings;
   }
 
-  function parseSheet(stream, startOffset, sst) {
+  function decodeLegacy40(bytes, codepage) {
+    var enc = codepage === 1252 ? 'windows-1252' : codepage === 1250 ? 'windows-1250' :
+      codepage === 1251 ? 'windows-1251' : codepage === 1253 ? 'windows-1253' :
+      codepage === 1254 ? 'windows-1254' : codepage === 1255 ? 'windows-1255' :
+      codepage === 1257 ? 'windows-1257' : codepage === 1258 ? 'windows-1258' :
+      codepage === 874 ? 'windows-874' : codepage === 932 ? 'shift_jis' :
+      codepage === 936 ? 'gbk' : codepage === 949 ? 'euc-kr' : codepage === 950 ? 'big5' : 'windows-1256';
+    try { return new TextDecoder(enc).decode(bytes); }
+    catch (e) { return Array.from(bytes, function (b) { return String.fromCharCode(b); }).join(''); }
+  }
+
+  function parseSheet(stream, startOffset, sst, biffVersion, codepage) {
     var rows = [];
     var maxRow = -1;
     function setCell(row, col, value) {
@@ -2691,8 +2702,19 @@ analyzeExcel=async function(){
         var collectedStr = collectSegments(stream, rec);
         pos = collectedStr.next;
         if (pendingFormulaCell) {
-          var sr = new SegmentReader(collectedStr.segments);
-          setCell(pendingFormulaCell.row, pendingFormulaCell.col, sr.readUnicodeString());
+          if (biffVersion && biffVersion < 0x0600) {
+            var scch = collectedStr.segments[0].length >= 2 ? u16At(collectedStr.segments[0], 0) : 0;
+            var sbytes = [];
+            collectedStr.segments.forEach(function (seg, si) {
+              var part = si === 0 ? seg.subarray(2) : seg;
+              for (var sb = 0; sb < part.length && sbytes.length < scch; sb++) sbytes.push(part[sb]);
+            });
+            setCell(pendingFormulaCell.row, pendingFormulaCell.col,
+              decodeLegacy40(new Uint8Array(sbytes), codepage));
+          } else {
+            var sr = new SegmentReader(collectedStr.segments);
+            setCell(pendingFormulaCell.row, pendingFormulaCell.col, sr.readUnicodeString());
+          }
           pendingFormulaCell = null;
         }
         continue;
@@ -2735,9 +2757,20 @@ analyzeExcel=async function(){
           if (d.length < 9) break;
           var collected = collectSegments(stream, rec);
           pos = collected.next;
-          var lr = new SegmentReader(collected.segments);
-          lr.skip(6);
-          setCell(u16At(d, 0), u16At(d, 2), lr.readUnicodeString());
+          if (biffVersion && biffVersion < 0x0600) {
+            var lcch = d.length >= 8 ? u16At(d, 6) : 0;
+            var lbytes = [];
+            collected.segments.forEach(function (seg, si) {
+              var part = si === 0 ? seg.subarray(8) : seg;
+              for (var lb = 0; lb < part.length && lbytes.length < lcch; lb++) lbytes.push(part[lb]);
+            });
+            setCell(u16At(d, 0), u16At(d, 2),
+              decodeLegacy40(new Uint8Array(lbytes), codepage));
+          } else {
+            var lr = new SegmentReader(collected.segments);
+            lr.skip(6);
+            setCell(u16At(d, 0), u16At(d, 2), lr.readUnicodeString());
+          }
           break;
         }
         case REC.BOOLERR: {
@@ -2810,6 +2843,8 @@ analyzeExcel=async function(){
     var sst = [];
     var pos = 0;
     var sawBof = false;
+    var biffVersion = 0x0600;
+    var codepage = 1256;
 
     // الجزء العام (globals) حتى أول EOF: BOUNDSHEET وSST هنا
     while (pos < stream.length) {
@@ -2820,11 +2855,13 @@ analyzeExcel=async function(){
       if (rec.id === REC.BOF) {
         sawBof = true;
         if (rec.data.length >= 2) {
-          var version = u16At(rec.data, 0);
-          if (version < 0x0600) {
-            fail('إصدار BIFF أقدم من BIFF8 غير مدعوم (0x' + version.toString(16) + ')');
+          biffVersion = u16At(rec.data, 0);
+          if (biffVersion < 0x0500) {
+            fail('إصدار BIFF أقدم من Excel 5.0 غير مدعوم (0x' + biffVersion.toString(16) + ')');
           }
         }
+      } else if (rec.id === 0x0042) {
+        if (rec.data.length >= 2) codepage = u16At(rec.data, 0);
       } else if (rec.id === REC.FILEPASS) {
         fail('الملف محمي بكلمة مرور — فك التشفير غير مدعوم');
       } else if (rec.id === REC.BOUNDSHEET) {
@@ -2834,16 +2871,20 @@ analyzeExcel=async function(){
         // d[4]=حالة الإظهار، d[5]=النوع، ثم ShortXLUnicodeString:
         // cch(u8) + أعلام(u8) + أحرف
         var cch = d[6];
-        var compressed = (d[7] & 0x01) === 0;
         var name = '';
-        var p = 8;
-        for (var i = 0; i < cch && p < d.length; i++) {
-          if (compressed) {
-            name += String.fromCharCode(d[p++]);
-          } else {
-            if (p + 1 >= d.length) break;
-            name += String.fromCharCode(d[p] | (d[p + 1] << 8));
-            p += 2;
+        if (biffVersion < 0x0600) {
+          name = decodeLegacy40(d.subarray(7, Math.min(d.length, 7 + cch)), codepage);
+        } else {
+          var compressed = (d[7] & 0x01) === 0;
+          var p = 8;
+          for (var i = 0; i < cch && p < d.length; i++) {
+            if (compressed) {
+              name += String.fromCharCode(d[p++]);
+            } else {
+              if (p + 1 >= d.length) break;
+              name += String.fromCharCode(d[p] | (d[p + 1] << 8));
+              p += 2;
+            }
           }
         }
         sheetsMeta.push({ name: name, offset: offset });
@@ -2860,7 +2901,7 @@ analyzeExcel=async function(){
 
     return sheetsMeta.map(function (meta) {
       var rows = (meta.offset > 0 && meta.offset < stream.length)
-        ? parseSheet(stream, meta.offset, sst)
+        ? parseSheet(stream, meta.offset, sst, biffVersion, codepage)
         : [];
       return { name: meta.name, rows: rows };
     });
@@ -8253,7 +8294,7 @@ syncGenderUi();
         var buf=await f.arrayBuffer(),bytes=new Uint8Array(buf);
         if(bytes[0]===0x50&&bytes[1]===0x4B&&typeof unzipEntries==='function'){
           var entries=await unzipEntries(buf);
-          if(entries['xl/workbook.bin'])throw new Error('ملف XLSB الثنائي لا يُقرأ مباشرة؛ افتحه في Excel واحفظه بصيغة XLSX ثم استورده.');
+          if(entries['xl/workbook.bin']&&window.__excel40)return{format:'xlsb',sheets:await window.__excel40.parseXlsb(buf)};
           if(entries['xl/workbook.xml']&&typeof parseXlsx==='function')
             return{format:name.split('.').pop()||'xlsx',sheets:await parseXlsx(buf)};
         }
@@ -8268,12 +8309,12 @@ syncGenderUi();
     };
   }
   function widenFileInputs33(){
-    var accept='.xlsx,.xlsm,.xltx,.xltm,.xls,.xlt,.csv,.tsv,.txt,.ods,.xml,.html,.htm,.json,.docx,.xlsb,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,text/csv';
+    var accept='.xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.xla,.xlw,.xlm,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv';
     ['schoolFile','excelFile'].forEach(function(id){var el=$(id);if(el)el.setAttribute('accept',accept)});
     var imp=$('tab-import');
     if(imp&&!$('excelFormats33')){
       var p=document.createElement('p');p.id='excelFormats33';p.className='mut';
-      p.textContent='الصيغ المقبولة: XLSX وXLSM وXLTX وXLTM وXLS القديم وCSV وTSV وTXT وODS وXML وHTML وDOCX وJSON، وتُكتشف من محتوى الملف لا من امتداده. ملف XLSB الثنائي يُحفظ أولاً بصيغة XLSX من Excel.';
+      p.textContent='الصيغ المقبولة: XLSB وXLSX وXLSM وXLTX وXLTM وXLAM وXLS وXLT وXLA وXLW وXLM وCSV وTSV وTXT وPRN وDIF وSLK وDBF وODS وXML وHTML وDOCX وJSON، وتُكتشف من محتوى الملف لا من امتداده.';
       var input=$('excelFile');if(input&&input.parentNode)input.parentNode.insertBefore(p,input);
     }
   }
@@ -8840,6 +8881,341 @@ syncGenderUi();
   if(document.addEventListener)document.addEventListener('DOMContentLoaded',inject39);
   inject39();
   window.__cert39={inject39:inject39};
+})();
+
+/* ===== 4.0 قبول أي نوع من ملفات الإكسل فقط =====
+   مدرستي والشهادات والطير والتصميم كما هي دون أي تعديل.
+   الإضافة هنا مقصورة على قراءة XLSB وDIF وSYLK وPRN وDBF
+   وتوسيع منتقي الملفات، مع التحليل والمساعد وحقوق محمد كما هي. */
+(function(){
+  'use strict';
+  var ACCEPT40='.xlsx,.xlsm,.xlsb,.xltx,.xltm,.xlam,.xls,.xlt,.xla,.xlw,.xlm,.csv,.tsv,.txt,.prn,.dif,.slk,.dbf,.ods,.xml,.html,.htm,.json,.docx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.ms-excel.sheet.binary.macroEnabled.12,text/csv';
+  var ERR40={0:'#NULL!',7:'#DIV/0!',15:'#VALUE!',23:'#REF!',29:'#NAME?',36:'#NUM!',42:'#N/A',43:'#GETTING_DATA'};
+  function u32(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0}
+  function fmtNum40(v){
+    if(!isFinite(v))return '';
+    if(Object.is(v,-0))v=0;
+    return String(Math.round(v*1e10)/1e10);
+  }
+  function records40(bytes){
+    var out=[],pos=0;
+    while(pos<bytes.length){
+      var first=bytes[pos++],type;
+      if(first&0x80){
+        if(pos>=bytes.length)break;
+        type=(first&0x7f)|(bytes[pos++]<<7);
+      }else type=first;
+      var len=0,shift=0,part;
+      do{
+        if(pos>=bytes.length||shift>21)throw new Error('سجل XLSB تالف');
+        part=bytes[pos++];
+        len|=(part&0x7f)<<shift;
+        shift+=7;
+      }while(part&0x80);
+      if(pos+len>bytes.length)throw new Error('ملف XLSB ناقص أو تالف');
+      out.push({type:type,data:bytes.subarray(pos,pos+len)});
+      pos+=len;
+    }
+    return out;
+  }
+  function wide40(data,off){
+    if(off+4>data.length)throw new Error('نص XLSB تالف');
+    var cch=u32(data,off);
+    if(cch===0xffffffff)return ['',off+4];
+    var end=off+4+cch*2;
+    if(end>data.length)throw new Error('نص XLSB تالف');
+    return [new TextDecoder('utf-16le').decode(data.subarray(off+4,end)),end];
+  }
+  function rich40(data,off){
+    if(off>=data.length)return '';
+    return wide40(data,off+1)[0];
+  }
+  function rk40(data,off){
+    var rk=u32(data,off),v;
+    if(rk&2)v=(rk|0)>>2;
+    else{
+      var dv=new DataView(new ArrayBuffer(8));
+      dv.setUint32(4,rk&0xfffffffc,true);
+      v=dv.getFloat64(0,true);
+    }
+    if(rk&1)v/=100;
+    return fmtNum40(v);
+  }
+  function normTarget40(target){
+    target=String(target||'').replace(/\\/g,'/');
+    try{target=decodeURIComponent(target)}catch(e){}
+    if(target.charAt(0)==='/')target=target.slice(1);
+    else if(target.indexOf('xl/')!==0)target='xl/'+target;
+    var parts=[];
+    target.split('/').forEach(function(p){
+      if(!p||p==='.')return;
+      if(p==='..')parts.pop();else parts.push(p);
+    });
+    return parts.join('/');
+  }
+  function rels40(xml){
+    var map={},re=/<Relationship\b([^>]*)>/g,m;
+    while((m=re.exec(xml))){
+      var attrs=m[1],id=(attrs.match(/\bId="([^"]+)"/)||[])[1],
+        target=(attrs.match(/\bTarget="([^"]+)"/)||[])[1],
+        type=(attrs.match(/\bType="([^"]+)"/)||[])[1]||'';
+      if(id&&target)map[id]={target:normTarget40(target),type:type};
+    }
+    return map;
+  }
+  function bundle40(data){
+    var starts=[8,12];
+    for(var i=0;i<starts.length;i++){
+      try{
+        var rel=wide40(data,starts[i]),name=wide40(data,rel[1]);
+        if(rel[0].length<=255&&name[0].length>=1&&name[0].length<=31&&name[1]<=data.length)
+          return {relId:rel[0],name:name[0]};
+      }catch(e){}
+    }
+    return null;
+  }
+  async function parseXlsb40(buf){
+    var entries=await unzipEntries(buf);
+    if(!entries['xl/workbook.bin'])throw new Error('ملف XLSB بلا مصنف ثنائي');
+    var relEntry=entries['xl/_rels/workbook.bin.rels']||entries['xl/_rels/workbook.xml.rels'];
+    var relMap=relEntry?rels40(dec.decode(await inflate(relEntry))):{};
+    var shared=[];
+    var sharedName=Object.keys(entries).find(function(k){return /(^|\/)sharedStrings\.bin$/i.test(k)});
+    if(!sharedName){
+      Object.keys(relMap).forEach(function(id){
+        if(/sharedStrings/i.test(relMap[id].type))sharedName=relMap[id].target;
+      });
+    }
+    if(sharedName&&entries[sharedName]){
+      records40(await inflate(entries[sharedName])).forEach(function(r){
+        if(r.type===19)shared.push(rich40(r.data,0));
+      });
+    }
+    var bundles=[];
+    records40(await inflate(entries['xl/workbook.bin'])).forEach(function(r){
+      if(r.type===156){
+        var b=bundle40(r.data);
+        if(b)bundles.push(b);
+      }
+    });
+    var sheetParts=bundles.map(function(b){
+      var rel=relMap[b.relId];
+      return {name:b.name,part:rel?rel.target:''};
+    }).filter(function(s){return s.part&&entries[s.part]});
+    if(!sheetParts.length){
+      sheetParts=Object.keys(entries)
+        .filter(function(k){return /^xl\/(worksheets|macrosheets|dialogsheets)\/[^/]+\.bin$/i.test(k)})
+        .sort().map(function(k,i){return {name:'ورقة '+(i+1),part:k}});
+    }
+    var sheets=[];
+    for(var si=0;si<sheetParts.length;si++){
+      var part=sheetParts[si];
+      if(!/(worksheets|macrosheets|dialogsheets)\//i.test(part.part))continue;
+      var sparse={},currentRow=-1,inData=false,sawData=false;
+      records40(await inflate(entries[part.part])).forEach(function(r){
+        var d=r.data;
+        if(r.type===145){inData=true;sawData=true;return}
+        if(r.type===146){inData=false;return}
+        if(r.type===0){
+          if(d.length>=4)currentRow=u32(d,0);
+          return;
+        }
+        if(sawData&&!inData)return;
+        if([1,2,3,4,5,6,7,8,9,10,11,62].indexOf(r.type)<0||d.length<8||currentRow<0)return;
+        var col=u32(d,0);
+        if(col>16383||currentRow>1048575)return;
+        var value='';
+        try{
+          if(r.type===2)value=rk40(d,8);
+          else if(r.type===3||r.type===11)value=ERR40[d[8]]||'#ERR!';
+          else if(r.type===4||r.type===10)value=d[8]?'TRUE':'FALSE';
+          else if(r.type===5||r.type===9){
+            value=fmtNum40(new DataView(d.buffer,d.byteOffset+8,8).getFloat64(0,true));
+          }
+          else if(r.type===6||r.type===8)value=wide40(d,8)[0];
+          else if(r.type===7)value=shared[u32(d,8)]||'';
+          else if(r.type===62)value=rich40(d,8);
+        }catch(e){value=''}
+        if(!sparse[currentRow])sparse[currentRow]=[];
+        sparse[currentRow][col]=value;
+      });
+      var rowNums=Object.keys(sparse).map(Number).sort(function(a,b){return a-b});
+      var rows=[];
+      if(rowNums.length&&rowNums[rowNums.length-1]-rowNums[0]<=10000){
+        for(var rr=rowNums[0];rr<=rowNums[rowNums.length-1];rr++)rows.push(sparse[rr]||[]);
+      }else rows=rowNums.map(function(rr){return sparse[rr]});
+      rows=rows.map(function(row){
+        var out=[];
+        for(var c=0;c<row.length;c++)out[c]=row[c]===undefined?'':row[c];
+        return out;
+      });
+      sheets.push({name:part.name||('ورقة '+(si+1)),rows:rows});
+    }
+    if(!sheets.length)throw new Error('لم أجد أوراق عمل في ملف XLSB');
+    return sheets;
+  }
+  function decodeText40(buf){
+    var bytes=new Uint8Array(buf);
+    if(bytes[0]===0xff&&bytes[1]===0xfe)return new TextDecoder('utf-16le').decode(bytes).replace(/^\uFEFF/,'');
+    if(bytes[0]===0xfe&&bytes[1]===0xff)return new TextDecoder('utf-16be').decode(bytes).replace(/^\uFEFF/,'');
+    var text=new TextDecoder('utf-8').decode(bytes);
+    if((text.match(/\uFFFD/g)||[]).length>2){
+      try{text=new TextDecoder('windows-1256').decode(bytes)}catch(e){}
+    }
+    return text.replace(/^\uFEFF/,'');
+  }
+  function parseDif40(text){
+    var lines=String(text||'').split(/\r\n|\r|\n/),i=0,rows=[],row=null,started=false;
+    while(i<lines.length&&lines[i].trim().toUpperCase()!=='DATA')i++;
+    i++;
+    while(i<lines.length){
+      var head=lines[i++].trim();
+      if(!head)continue;
+      var hp=head.split(','),kind=Number(hp[0]);
+      var val=i<lines.length?lines[i++]:'';
+      if(kind===-1){
+        if(/^\s*BOT\s*$/i.test(val)){if(row&&row.length)rows.push(row);row=[];started=true}
+        else if(/^\s*EOD\s*$/i.test(val))break;
+      }else{
+        if(!started&&kind===0&&!val.replace(/["\s]/g,''))continue;
+        started=true;
+        if(!row)row=[];
+        if(kind===0)row.push(val.replace(/^\s*"/,'').replace(/"\s*$/,'').replace(/""/g,'"'));
+        else if(kind===1)row.push(val.trim());
+        else if(kind===2)row.push(/true|1/i.test(val)?'TRUE':'FALSE');
+        else if(kind===3)row.push(val.trim()||'#ERR!');
+        else row.push('');
+      }
+    }
+    if(row&&row.length)rows.push(row);
+    if(!rows.length)throw new Error('ملف DIF بلا بيانات');
+    return rows;
+  }
+  function splitSylk40(line){
+    var out=[],cur='',quoted=false;
+    for(var i=0;i<line.length;i++){
+      var ch=line[i];
+      if(quoted){
+        cur+=ch;
+        if(ch==='"'){
+          if(line[i+1]==='"'){cur+=line[++i]}
+          else quoted=false;
+        }
+      }else if(ch==='"'){quoted=true;cur+=ch}
+      else if(ch===';'){out.push(cur);cur=''}
+      else cur+=ch;
+    }
+    out.push(cur);
+    return out;
+  }
+  function parseSlk40(text){
+    var sparse={},x=1,y=1;
+    String(text||'').split(/\r\n|\r|\n/).forEach(function(line){
+      var fields=splitSylk40(line.trim());
+      if(fields[0]!=='C')return;
+      var value=null;
+      fields.slice(1).forEach(function(f){
+        if(/^X\d+$/i.test(f))x=Number(f.slice(1));
+        else if(/^Y\d+$/i.test(f))y=Number(f.slice(1));
+        else if(/^K/.test(f)){
+          value=f.slice(1).trim();
+          if(value.charAt(0)==='"')value=value.replace(/^"/,'').replace(/"$/,'').replace(/""/g,'"');
+        }
+      });
+      if(value!==null&&x>=1&&y>=1){
+        if(!sparse[y-1])sparse[y-1]=[];
+        sparse[y-1][x-1]=value;
+      }
+    });
+    var nums=Object.keys(sparse).map(Number).sort(function(a,b){return a-b});
+    if(!nums.length)throw new Error('ملف SYLK بلا بيانات');
+    var rows=[];
+    if(nums[nums.length-1]-nums[0]<=10000){
+      for(var r=nums[0];r<=nums[nums.length-1];r++)rows.push(sparse[r]||[]);
+    }else rows=nums.map(function(r){return sparse[r]});
+    return rows.map(function(row){
+      var out=[];for(var c=0;c<row.length;c++)out[c]=row[c]===undefined?'':row[c];return out;
+    });
+  }
+  function parsePrn40(text){
+    var rows=String(text||'').split(/\r\n|\r|\n/)
+      .filter(function(l){return l.trim()})
+      .map(function(l){return l.trim().split(/\t| {2,}/).map(function(c){return c.trim()})});
+    if(!rows.length)throw new Error('ملف PRN بلا بيانات');
+    return rows;
+  }
+  function parseDbf40(buf){
+    var bytes=new Uint8Array(buf);
+    if(bytes.length<33)throw new Error('ملف DBF غير صالح');
+    var count=u32(bytes,4),headerLen=bytes[8]|(bytes[9]<<8),recordLen=bytes[10]|(bytes[11]<<8);
+    if(headerLen<33||recordLen<1||headerLen>bytes.length)throw new Error('ملف DBF غير صالح');
+    var fields=[];
+    for(var off=32;off+32<=headerLen&&bytes[off]!==0x0d;off+=32){
+      var nameBytes=bytes.subarray(off,off+11),zero=nameBytes.indexOf(0);
+      if(zero>=0)nameBytes=nameBytes.subarray(0,zero);
+      fields.push({
+        name:decodeText40(nameBytes.buffer.slice(nameBytes.byteOffset,nameBytes.byteOffset+nameBytes.byteLength)),
+        type:String.fromCharCode(bytes[off+11]),len:bytes[off+16]
+      });
+    }
+    if(!fields.length)throw new Error('ملف DBF بلا حقول');
+    var rows=[fields.map(function(f){return f.name})];
+    for(var i=0;i<count;i++){
+      var start=headerLen+i*recordLen;
+      if(start+recordLen>bytes.length)break;
+      if(bytes[start]===0x2a)continue;
+      var pos=start+1,row=[];
+      fields.forEach(function(f){
+        var raw=bytes.subarray(pos,Math.min(bytes.length,pos+f.len));pos+=f.len;
+        var v=decodeText40(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength)).trim();
+        if(f.type==='D'&&/^\d{8}$/.test(v))v=v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6,8);
+        if(f.type==='L')v=/^[TtYy1]$/.test(v)?'TRUE':(/^[FfNn0]$/.test(v)?'FALSE':v);
+        row.push(v);
+      });
+      rows.push(row);
+    }
+    return rows;
+  }
+  function widen40(){
+    ['schoolFile','excelFile'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&el.setAttribute)el.setAttribute('accept',ACCEPT40);
+    });
+    var note=document.getElementById('excelFormats33');
+    if(note)note.textContent='الصيغ المقبولة: XLSB وXLSX وXLSM وXLTX وXLTM وXLAM وXLS وXLT وXLA وXLW وXLM وCSV وTSV وTXT وPRN وDIF وSLK وDBF وODS وXML وHTML وDOCX وJSON، وتُكتشف من محتوى الملف لا من امتداده.';
+  }
+  var prevParseAny40=window.parseAnyFile||(typeof parseAnyFile==='function'?parseAnyFile:null);
+  if(typeof prevParseAny40==='function'){
+    window.parseAnyFile=async function(f){
+      var name=String((f&&f.name)||''),ext=(name.split('.').pop()||'').toLowerCase();
+      var buf=await f.arrayBuffer(),bytes=new Uint8Array(buf);
+      var isZip=bytes[0]===0x50&&bytes[1]===0x4b;
+      if(isZip&&typeof unzipEntries==='function'){
+        var entries=await unzipEntries(buf);
+        if(entries['xl/workbook.bin'])
+          return {format:'xlsb',sheets:await parseXlsb40(buf)};
+      }
+      if(ext==='dbf')
+        return {format:'dbf',sheets:[{name:name,rows:parseDbf40(buf)}]};
+      if(!isZip&&!(bytes[0]===0xd0&&bytes[1]===0xcf)){
+        var text=decodeText40(buf),head=text.slice(0,200).trim().toUpperCase();
+        if(ext==='dif'||head.indexOf('TABLE')===0)
+          return {format:'dif',sheets:[{name:name,rows:parseDif40(text)}]};
+        if(ext==='slk'||head.indexOf('ID;')===0)
+          return {format:'slk',sheets:[{name:name,rows:parseSlk40(text)}]};
+        if(ext==='prn')
+          return {format:'prn',sheets:[{name:name,rows:parsePrn40(text)}]};
+      }
+      var out=await prevParseAny40(f);
+      if(['xlsx','xlsm','xltx','xltm','xlam','xls','xlt','xla','xlw','xlm','ods','csv','tsv'].indexOf(ext)>=0)
+        out.format=ext;
+      return out;
+    };
+  }
+  if(document.addEventListener)document.addEventListener('DOMContentLoaded',widen40);
+  widen40();
+  window.__excel40={parseXlsb:parseXlsb40,parseDif:parseDif40,parseSlk:parseSlk40,
+    parsePrn:parsePrn40,parseDbf:parseDbf40,accept:ACCEPT40,widen:widen40};
 })();
 
 </script>

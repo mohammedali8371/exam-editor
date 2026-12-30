@@ -6,5 +6,5 @@ for(const x of ['الإصدار 3.8 — الشهائد حق تطبيق مدرس�
 // prune keeps only Madrasaty/official template ids
 assert(html.includes(String.raw`var KEEP=/^(ye|madrasaty|ref|saad)/;`),'KEEP tightened');
 assert(!html.includes('cardSeat|cardStudent'),'our card templates pruned');
-assert(manifest.includes('android:versionCode="21"')&&manifest.includes('android:versionName="3.9"'));
+assert(manifest.includes('android:versionCode="22"')&&manifest.includes('android:versionName="4.0"'));
 console.log('merge38 OK');

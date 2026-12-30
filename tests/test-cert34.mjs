@@ -12,7 +12,7 @@ for(const x of ['الإصدار 3.6 — الشهائد والكشوف كما ف�
  'مستودع خاص على GitHub','noRights:true'])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 3.6 — الشهائد والكشوف كما في مدرستي محفوظة عنصراً عنصراً'),'readme 3.4');
-assert(manifest.includes('android:versionCode="21"')&&manifest.includes('android:versionName="3.9"'),'manifest 3.5');
+assert(manifest.includes('android:versionCode="22"')&&manifest.includes('android:versionName="4.0"'),'manifest 3.5');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 assert(html.includes('.faces34{grid-template-columns:minmax(0,1fr) minmax(0,1fr)')&&html.includes('zoom:.198'),'وجها الشهادة جنباً إلى جنب كما في الصورة');
 console.log('cert35 OK');
