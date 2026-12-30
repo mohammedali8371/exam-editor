@@ -19,7 +19,7 @@ for(const x of ['الإصدار 3.2','tab-ministry','الشهادات الوزا
  "goTab('ministry')","'ministry'","noRights:true,paper:'A4'"])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 3.2'),'readme 3.2');
-assert(manifest.includes('android:versionCode="22"')&&manifest.includes('android:versionName="4.0"'),'manifest 3.3');
+assert(manifest.includes('android:versionCode="23"')&&manifest.includes('android:versionName="4.1"'),'manifest 3.3');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 // الشهادة الوزارية أول المعرض وزر النهائية يستخدمها دون حقوق
 assert(html.indexOf("CERT_TEMPLATES.unshift({id:'yeMinistryFinal'")>0,'ministry first');
