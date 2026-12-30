@@ -24,6 +24,6 @@ assert(manifest.includes('android:versionName="4.1"'), 'version 4.1');
 assert(manifest.includes('android:minSdkVersion="24"'), 'Android 7.0 minimum');
 assert(activity.includes('المعلم الذكي'), 'Android print label');
 assert(adaptive.includes('@drawable/ic_smart_teacher_foreground'), 'adaptive icon uses new mark');
-assert(icon.includes('viewportWidth="108"') && icon.includes('M9,34'), 'adaptive vector cap/book icon');
+assert(icon.includes('viewportWidth="108"') && icon.includes('M17,35'), 'adaptive vector cap/book icon');
 assert(legacyIcon.includes('#082B63') && legacyIcon.includes('M17,35'), 'Android 7 legacy vector icon');
 console.log('test-brand41: ALL PASS');
