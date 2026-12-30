@@ -970,6 +970,7 @@ const ADMIN_DEFAULT = {
 };
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(), dec=new TextDecoder();
+/* Android 7 WebView compatibility: nullish coalescing written out in full */
 let session=null; // {email,name,admin}
 let adminPrivateKey=null;
 let pendingImport=null;let pendingImages=[];let pendingImage=null;let lastMathField=null;let generatedMath=[];
@@ -1024,7 +1025,7 @@ function emptyData(){return{exam:{},questions:[],students:[],bank:[],attendance:
 function normalizeData(d){d=d||{};d.exam=d.exam||{};d.questions=(Array.isArray(d.questions)?d.questions:[]).map(q=>normalizeQuestion(q));d.students=Array.isArray(d.students)?d.students:[];d.bank=(Array.isArray(d.bank)?d.bank:[]).map(q=>normalizeQuestion(q));d.attendance=d.attendance&&typeof d.attendance==='object'?d.attendance:{};d.plan=Array.isArray(d.plan)?d.plan:[];['classes','timetable','homework','behavior','notes','calendar'].forEach(k=>d[k]=Array.isArray(d[k])?d[k]:[]);d.weights=d.weights||{monthly:20,term:30,final:50};d.committees=Array.isArray(d.committees)?d.committees:[];d.templates=(Array.isArray(d.templates)&&d.templates.length?d.templates:[defaultTemplate()]).map(t=>normalizeTemplate(t));d.activeTemplateId=d.activeTemplateId||d.templates[0].id;d.seatSettings=d.seatSettings||{prefix:'',start:1001,digits:4};d.designs=Array.isArray(d.designs)?d.designs:[];d.printCustoms=d.printCustoms&&typeof d.printCustoms==='object'?d.printCustoms:{};d.teacherPhrase=String(d.teacherPhrase||'');d.schoolMeta=d.schoolMeta&&typeof d.schoolMeta==='object'?d.schoolMeta:{};
 d.monthlyAttendance=d.monthlyAttendance&&typeof d.monthlyAttendance==='object'?d.monthlyAttendance:{};
 d.feeDefault=Number(d.feeDefault)||0;d.subjects=Array.isArray(d.subjects)?d.subjects:[];
-const _normName=s=>String(s??'').replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+const _normName=s=>String((s===null||s===undefined?'':s)).replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 const _adminRe=/^(الجمهوريه اليمنيه|وزاره التربيه|مكتب التربيه|الاداره التعليميه|نوع التعليم|توقيع|يعتمد|مدير المدرسه|عدد الغائبين|عدد الطلاب|العام الدراسي|الفصل الدراسي|محافظه |مديريه |(كشف|سجل) (غياب|حضور|درجات|تقييم|رصد|محصله|نتائج|اسماء))/;
 const _isFake=s=>_adminRe.test(_normName(s&&s.name));
 d.students.filter(_isFake).forEach(s=>{const n=String(s.name||'').replace(/\s+/g,' ');
@@ -1042,7 +1043,7 @@ return d}
 function loadData(){try{return normalizeData(JSON.parse(localStorage.getItem(dataKey()))||emptyData())}catch(e){return emptyData()}}
 function saveData(d){localStorage.setItem(dataKey(),JSON.stringify(d))}
 function msg(id,text,cls){$(id).innerHTML=text?`<div class="msg ${cls||''}">${escapeHtml(text)}</div>`:''}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeHtml(s){return String((s===null||s===undefined?'':s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function copyText(t){try{await navigator.clipboard.writeText(t);alert('تم النسخ')}catch(e){prompt('انسخ يدوياً:',t)}}
 
 /* ---------- auth flow ---------- */
@@ -1177,7 +1178,7 @@ const SYNONYMS={
  phone:['الهاتف','رقم الهاتف','الجوال','phone','mobile']
 };
 function normalizeHeader(s){
-  return String(s??'').trim().toLowerCase()
+  return String((s===null||s===undefined?'':s)).trim().toLowerCase()
     .replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
     .replace(/[ـ:：\-_/()\[\].]/g,' ').replace(/\s+/g,' ').trim();
 }
@@ -1200,7 +1201,7 @@ function classifySheet(mapping){
   if(mapping.student!==undefined) return 'students';
   return 'unknown';
 }
-function cellVal(row,i){return i===undefined?'':String(row[i]??'').trim()}
+function cellVal(row,i){return i===undefined?'':String((row[i]===null||row[i]===undefined?'':row[i])).trim()}
 function rowsToEntities(sheetName,rows){
   // find header row: first row (within 10) with most recognized headers
   let best={idx:-1,mapping:{},score:0};
@@ -1211,7 +1212,7 @@ function rowsToEntities(sheetName,rows){
   const meta={};
   const metaKeys=[['school','المدرسة'],['subject','المادة'],['className','الصف'],['term','الفصل الدراسي'],['year','العام الدراسي']];
   rows.slice(0,12).forEach(r=>r.forEach(c=>{
-    const s=String(c??'');
+    const s=String((c===null||c===undefined?'':c));
     metaKeys.forEach(([k,label])=>{
       if(s.includes(label)&&s.includes(':')){const v=s.split(':').slice(1).join(':').trim();if(v)meta[k]=v}
     });
@@ -1220,7 +1221,7 @@ function rowsToEntities(sheetName,rows){
   const dataRows=best.idx>=0?rows.slice(best.idx+1):rows;
   const m=best.mapping,out={sheet:sheetName,kind,mapping:m,meta,questions:[],students:[],grades:[],skipped:0};
   for(const row of dataRows){
-    if(!row.some(c=>String(c??'').trim())) continue;
+    if(!row.some(c=>String((c===null||c===undefined?'':c)).trim())) continue;
     if(kind==='questions'){
       const text=cellVal(row,m.question); if(!text){out.skipped++;continue}
       let options=[];
@@ -1269,8 +1270,15 @@ async function unzipEntries(buf){
 async function inflate(entry){
   if(entry.method===0) return entry.data;
   if(entry.method!==8) throw new Error('طريقة ضغط غير مدعومة في الملف');
-  const stream=new Blob([entry.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  if(typeof DecompressionStream!=='undefined'){
+    const stream=new Blob([entry.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  // Android 7 old WebView fallback: native Inflater through the app bridge.
+  if(window.AndroidBridge&&AndroidBridge.inflateBase64){
+    return unb64(AndroidBridge.inflateBase64(b64(entry.data)));
+  }
+  throw new Error('متصفح الجهاز قديم ولا يدعم فك ضغط ملفات Excel؛ حدّث Android System WebView');
 }
 function colIndex(ref){const letters=ref.replace(/[0-9]/g,'');let n=0;for(const ch of letters)n=n*26+(ch.charCodeAt(0)-64);return n-1}
 async function parseXlsx(buf){
@@ -1295,7 +1303,7 @@ async function parseXlsx(buf){
       rowEl.querySelectorAll('c').forEach(c=>{
         const idx=colIndex(c.getAttribute('r')||'A1'),t=c.getAttribute('t');
         let v='';
-        if(t==='s'){const vEl=c.querySelector('v');v=vEl?shared[Number(vEl.textContent)]??'':''}
+        if(t==='s'){const vEl=c.querySelector('v');v=vEl?(shared[Number(vEl.textContent)]===null||shared[Number(vEl.textContent)]===undefined?'':shared[Number(vEl.textContent)]):''}
         else if(t==='inlineStr'){v=[...c.querySelectorAll('t')].map(x=>x.textContent).join('')}
         else{const vEl=c.querySelector('v');v=vEl?vEl.textContent:''}
         row[idx]=v;
@@ -1449,7 +1457,7 @@ function printAnswerKey(){
   }).join(''));
   $('printArea').classList.remove('hidden');appPrint();
 }
-function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function csvCell(v){return '"'+String((v===null||v===undefined?'':v)).replace(/"/g,'""')+'"'}
 function exportQuestionsCsv(){
   const d=loadData();
   const rows=[['السؤال','الخيار أ','الخيار ب','الخيار ج','الخيار د','الإجابة الصحيحة','الدرجة'],
@@ -1475,7 +1483,7 @@ async function restoreBackup(input){
 /* ---------- images & math symbols ---------- */
 const MATH_SYMBOLS=['√','∛','²','³','ⁿ','½','¾','÷','×','±','≤','≥','≠','≈','ط','π','∠','°','⊥','∥','△','جا','جتا','ظا','قتا','قاطع','نهــــا','∫','∂','د/دس','∑','∞','∈','∉','⊂','∪','∩','∅','→','⇒','⇔','∴','∵','س','ص','ع','نق','ث'];
 function buildSymbolBar(){const el=$('symbolBar');if(!el)return;el.innerHTML='<span class="mut">رموز وقوانين:</span> '+MATH_SYMBOLS.map(x=>`<button type="button" class="sym" onclick="insertSymbol('${x}')">${x}</button>`).join('')}
-function insertSymbol(sym){const f=lastMathField||$('qText');const a=f.selectionStart??f.value.length,b=f.selectionEnd??a;f.value=f.value.slice(0,a)+sym+f.value.slice(b);f.focus();const pos=a+sym.length;try{f.setSelectionRange(pos,pos)}catch(e){}}
+function insertSymbol(sym){const f=lastMathField||$('qText');const a=(f.selectionStart===null||f.selectionStart===undefined?f.value.length:f.selectionStart),b=(f.selectionEnd===null||f.selectionEnd===undefined?a:f.selectionEnd);f.value=f.value.slice(0,a)+sym+f.value.slice(b);f.focus();const pos=a+sym.length;try{f.setSelectionRange(pos,pos)}catch(e){}}
 function updateImageSize(v){$('qImageSizeVal').textContent=v+'%'}
 function setImageSize(v){$('qImageSize').value=v;updateImageSize(v);applyUniformImageSize()}
 function applyUniformImageSize(){const v=Number($('qImageSize').value)||85;pendingImages.forEach(x=>x.size=v);renderPendingImages()}
@@ -1630,7 +1638,7 @@ function renderManage(){if(!session||!$('classesBox'))return;const d=loadData();
   $('behaviorBox').innerHTML=(Object.keys(xp).length?'<p><b>نقاط XP:</b> '+Object.entries(xp).sort((a,b)=>b[1]-a[1]).map(([n,v])=>escapeHtml(n)+': '+v).join(' • ')+'</p>':'')+
     (d.behavior.filter(b=>actNames.has(b.student)).length?'<table><tr><th>التاريخ</th><th>الطالب</th><th>النوع</th><th>النقاط</th><th>ملاحظة</th><th></th></tr>'+d.behavior.map((b,i)=>({b,i})).filter(({b})=>actNames.has(b.student)).map(({b,i})=>`<tr><td>${b.date}</td><td>${escapeHtml(b.student)}</td><td>${escapeHtml(b.type)}</td><td>${b.points}</td><td>${escapeHtml(b.note)}</td><td><button class="bad" onclick="deleteManage('behavior',${i})">حذف</button></td></tr>`).join('')+'</table>':'<p class="mut">لا سجلات سلوك/مشاركة بعد.</p>');
   if($('wMonthly')&&document.activeElement!==$('wMonthly')){$('wMonthly').value=d.weights.monthly;$('wTerm').value=d.weights.term;$('wFinal').value=d.weights.final}
-  const ranked=actStudents.map(s=>({s,r:weightedResult(s,d.weights)})).sort((a,b)=>(b.r.result??-1)-(a.r.result??-1));
+  const ranked=actStudents.map(s=>({s,r:weightedResult(s,d.weights)})).sort((a,b)=>((b.r.result===null||b.r.result===undefined?-1:b.r.result))-((a.r.result===null||a.r.result===undefined?-1:a.r.result)));
   $('weightedBox').innerHTML=ranked.length?'<table><tr><th>الترتيب</th><th>الطالب</th><th>شهري</th><th>فصلي</th><th>نهائي</th><th>المحصلة</th><th>التقدير</th></tr>'+ranked.map(({s,r},i)=>`<tr><td>${r.result===null?'—':i+1}</td><td>${escapeHtml(s.name)}</td><td>${r.monthly===null?'—':r.monthly.toFixed(1)}</td><td>${r.term===null?'—':r.term.toFixed(1)}</td><td>${r.final===null?'—':r.final.toFixed(1)}</td><td><b>${r.result===null?'—':r.result.toFixed(1)}</b></td><td>${r.label}</td></tr>`).join('')+'</table>':'<p class="mut">لا طلاب بعد.</p>';
   const pcts=actStudents.map(studentPct).filter(x=>x!==null);
   const attDays=Object.keys(d.attendance).length;
@@ -1650,7 +1658,7 @@ function printParentReport(){const d=loadData(),s=findReportStudent();if(!s){msg
 function printCertificate(){const d=loadData(),s=findReportStudent();if(!s){msg('manageMsg','أضف طالباً أولاً','err');return}
   doPrint(d,'🏆 شهادة تقدير',`<div style="border:6px double ${escapeHtml(activeTemplate(d).color)};padding:50px;text-align:center"><p>${escapeHtml(d.exam.school||'المدرسة')}</p><p>تُمنح هذه الشهادة للطالب</p><h2>${escapeHtml(s.name)}</h2><p>${escapeHtml($('certReason').value)}</p><p>الصف: ${escapeHtml(s.className)} | العام الدراسي: ${escapeHtml(d.exam.year||'')}</p><p style="margin-top:40px">المعلم: ............................ &nbsp;&nbsp; مدير المدرسة: ............................</p></div>`);}
 function printResults(){const d=loadData();if(!d.students.length){msg('manageMsg','لا طلاب بعد','err');return}
-  const rows=d.students.filter(s=>normalizeGender(s.gender,s.name)===activeGender).map(s=>({s,p:studentPct(s),r:weightedResult(s,d.weights)})).sort((a,b)=>(b.p??-1)-(a.p??-1));
+  const rows=d.students.filter(s=>normalizeGender(s.gender,s.name)===activeGender).map(s=>({s,p:studentPct(s),r:weightedResult(s,d.weights)})).sort((a,b)=>((b.p===null||b.p===undefined?-1:b.p))-((a.p===null||a.p===undefined?-1:a.p)));
   doPrint(d,'📊 كشف نتائج الطلاب — '+activeGender+'',`<p>المادة: ${escapeHtml(d.exam.subject||'')} | الصف: ${escapeHtml(d.exam.className||'')} | الفصل: ${escapeHtml(d.exam.term||'')} | العام الدراسي: ${escapeHtml(d.exam.year||'')}</p>
   <table><tr><th>الترتيب</th><th>اسم الطالب</th><th>رقم الجلوس</th><th>النسبة</th><th>التقدير</th><th>المحصلة المرجحة</th><th>النتيجة</th></tr>
   ${rows.map(({s,p,r},i)=>`<tr><td>${p===null?'—':i+1}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.seat)}</td><td>${p===null?'—':p.toFixed(1)+'%'}</td><td>${p===null?'—':gradeLabel(p)}</td><td>${r.result===null?'—':r.result.toFixed(1)}</td><td>${p===null?'—':(p>=50?'✅ ناجح':'❌ راسب')}</td></tr>`).join('')}</table>
@@ -1911,7 +1919,7 @@ function distributeCommittees(){
 }
 function renderCommittees(){
   const el=$('committeesBox');if(!el||!session)return;const d=loadData();
-  if($('seatPrefix')&&document.activeElement!==$('seatPrefix')){$('seatPrefix').value=d.seatSettings.prefix||'';$('seatStart').value=d.seatSettings.start??1001;$('seatDigits').value=d.seatSettings.digits||4}
+  if($('seatPrefix')&&document.activeElement!==$('seatPrefix')){$('seatPrefix').value=d.seatSettings.prefix||'';$('seatStart').value=(d.seatSettings.start===null||d.seatSettings.start===undefined?1001:d.seatSettings.start);$('seatDigits').value=d.seatSettings.digits||4}
   renderCommitteeClasses32(d);
   const myCommittees=d.committees.filter(c=>committeeGenderOf(c,d)===activeGender);
   el.innerHTML=myCommittees.length?myCommittees.map(c=>`<div class="committee"><h3>${escapeHtml(c.name)} — ${c.students.length} (السعة ${c.capacity})${c.fromSeat?' — أرقام الجلوس من '+escapeHtml(c.fromSeat)+' إلى '+escapeHtml(c.toSeat):''}${c.classes&&c.classes.length?' — الفصول: '+escapeHtml(c.classes.join('، ')):''}</h3>
@@ -1975,7 +1983,7 @@ function updateTemplateSizeLabels(){
 function collectTemplateForm(d){
   const t=activeTemplate(d);
   return normalizeTemplate({...t,name:$('tplName').value.trim()||t.name,school:$('tplSchool').value.trim(),header:$('tplHeader').value.trim(),footer:$('tplFooter').value.trim(),
-  logo:pendingTemplateLogo??t.logo??'',logoSize:Number($('tplLogoSize').value)||90,color:$('tplColor').value,bg:$('tplBg').value,border:$('tplBorder').value,
+  logo:((pendingTemplateLogo===null||pendingTemplateLogo===undefined?t.logo:pendingTemplateLogo)===null||(pendingTemplateLogo===null||pendingTemplateLogo===undefined?t.logo:pendingTemplateLogo)===undefined?'':(pendingTemplateLogo===null||pendingTemplateLogo===undefined?t.logo:pendingTemplateLogo)),logoSize:Number($('tplLogoSize').value)||90,color:$('tplColor').value,bg:$('tplBg').value,border:$('tplBorder').value,
   font:$('tplFont').value,paper:$('tplPaper').value,paperWidthCm:Number($('tplPaperWidth').value),paperHeightCm:Number($('tplPaperHeight').value),orientation:$('tplOrientation').value,
   fontSizePt:Number($('tplFontSize').value),headingSizePt:Number($('tplHeadingSize').value),marginMm:Number($('tplMargin').value),lineHeight:Number($('tplLineHeight').value)});
 }
@@ -2054,7 +2062,7 @@ function detectSheetSmart(rows){
   for(let i=0;i<lim;i++){
     const m1=detectMapping(rows[i]||[]);
     const merged=[...(rows[i]||[])];
-    if(rows[i+1])rows[i+1].forEach((c,j)=>{if(!String(merged[j]??'').trim()&&String(c??'').trim())merged[j]=c;else if(String(c??'').trim()&&normalizeHeader(c)!==normalizeHeader(merged[j]))merged[j]=String(merged[j]??'')+' '+c});
+    if(rows[i+1])rows[i+1].forEach((c,j)=>{if(!String((merged[j]===null||merged[j]===undefined?'':merged[j])).trim()&&String((c===null||c===undefined?'':c)).trim())merged[j]=c;else if(String((c===null||c===undefined?'':c)).trim()&&normalizeHeader(c)!==normalizeHeader(merged[j]))merged[j]=String((merged[j]===null||merged[j]===undefined?'':merged[j]))+' '+c});
     [ [rows[i]||[],m1,0],[merged,detectMapping(merged),-0.5] ].forEach(([hdr,m,bonus])=>{
       const sc=subjectColsOf(hdr,m);
       let score=Object.keys(m).length*2+sc.length*2+bonus;
@@ -2066,23 +2074,23 @@ function detectSheetSmart(rows){
     // heuristic fallback: name-like column + numeric columns
     const width=Math.max(0,...rows.map(r=>r.length));
     const stats=[];
-    for(let c=0;c<width;c++){let names=0,nums=0,filled=0;rows.forEach(r=>{const v=String(r[c]??'').trim();if(!v)return;filled++;if(isNumCell(v))nums++;else if(/[\u0600-\u06FF]/.test(v)&&v.length>=5&&!isAdminHeaderName(v))names++});stats.push({c,names,nums,filled})}
+    for(let c=0;c<width;c++){let names=0,nums=0,filled=0;rows.forEach(r=>{const v=String((r[c]===null||r[c]===undefined?'':r[c])).trim();if(!v)return;filled++;if(isNumCell(v))nums++;else if(/[\u0600-\u06FF]/.test(v)&&v.length>=5&&!isAdminHeaderName(v))names++});stats.push({c,names,nums,filled})}
     const nameCol=stats.filter(s=>s.names>=2).sort((a,b)=>b.names-a.names)[0];
     if(nameCol){
-      const headerIdx=Math.max(0,rows.findIndex(r=>{const v=String(r[nameCol.c]??'').trim();return v&&!/[\u0600-\u06FF]{2,}\s+[\u0600-\u06FF]{2,}/.test(v)||/اسم|الطالب/.test(v)}) );
+      const headerIdx=Math.max(0,rows.findIndex(r=>{const v=String((r[nameCol.c]===null||r[nameCol.c]===undefined?'':r[nameCol.c])).trim();return v&&!/[\u0600-\u06FF]{2,}\s+[\u0600-\u06FF]{2,}/.test(v)||/اسم|الطالب/.test(v)}) );
       const hdr=rows[best.idx>=0?best.idx:0]||[];
       const mapping={student:nameCol.c};
       const seqCol=stats.find(s=>{if(s.c===nameCol.c||s.nums<2)return false;const vals=rows.map(r=>numCell(r[s.c])).filter(v=>!isNaN(v));return vals.length>=2&&vals.every((v,i)=>v===i+1||v===vals[0]+i)});
       if(seqCol)mapping.seat=seqCol.c;
-      stats.forEach(s=>{if(s.c!==nameCol.c&&s.c!==mapping.seat&&s.nums>=2&&s.filled&&s.nums/s.filled>0.6){const h=String(hdr[s.c]??'').trim();best.subjectCols.push({idx:s.c,subject:(h&&!isNumCell(h))?h:('درجة '+(s.c+1))})}});
-      const firstName=String((rows[0]||[])[nameCol.c]??'').trim();const headerIsData=/[\u0600-\u06FF]{2,}\s+[\u0600-\u06FF]{2,}/.test(firstName)&&!/اسم|الطالب/.test(firstName);best={idx:headerIsData?-1:(best.idx>=0?best.idx:0),mapping,subjectCols:best.subjectCols,score:1,header:hdr,heuristic:true};
+      stats.forEach(s=>{if(s.c!==nameCol.c&&s.c!==mapping.seat&&s.nums>=2&&s.filled&&s.nums/s.filled>0.6){const h=String((hdr[s.c]===null||hdr[s.c]===undefined?'':hdr[s.c])).trim();best.subjectCols.push({idx:s.c,subject:(h&&!isNumCell(h))?h:('درجة '+(s.c+1))})}});
+      const firstName=String(((rows[0]||[])[nameCol.c]===null||(rows[0]||[])[nameCol.c]===undefined?'':(rows[0]||[])[nameCol.c])).trim();const headerIsData=/[\u0600-\u06FF]{2,}\s+[\u0600-\u06FF]{2,}/.test(firstName)&&!/اسم|الطالب/.test(firstName);best={idx:headerIsData?-1:(best.idx>=0?best.idx:0),mapping,subjectCols:best.subjectCols,score:1,header:hdr,heuristic:true};
     }
   }
   return best;
 }
 function entitiesFromMapping(sheetName,rows,det){
   const m=det.mapping,meta=extractAdminMeta(rows);
-  rows.slice(0,15).forEach(r=>(r||[]).forEach(c=>{const s=String(c??'').trim();if(!s)return;
+  rows.slice(0,15).forEach(r=>(r||[]).forEach(c=>{const s=String((c===null||c===undefined?'':c)).trim();if(!s)return;
     if(!meta.school&&/مدرسة|مدارس|معهد/.test(s)&&s.length<80&&!/اسم الطالب/.test(s))meta.school=s.replace(/^(اسم المدرسة|المدرسة)\s*[:：]?\s*/,'');
     const ym=s.match(/20\d\d\s*[-/]\s*20\d\d|20\d\d/);if(!meta.year&&ym&&/عام|دراسي|20\d\d/.test(s))meta.year=ym[0];
     [['school','المدرسة'],['subject','المادة'],['className','الصف'],['term','الفصل'],['year','العام الدراسي']].forEach(([k,label])=>{if(s.includes(label)&&/[:：]/.test(s)){const v=s.split(/[:：]/).slice(1).join(':').trim();if(v&&v.length<60)meta[k]=v}});
@@ -2091,7 +2099,7 @@ function entitiesFromMapping(sheetName,rows,det){
   const out={sheet:sheetName,kind,mapping:m,subjectCols:det.subjectCols||[],meta,questions:[],students:[],grades:[],skipped:0,headerIdx:det.idx,heuristic:!!det.heuristic};
   const dataRows=rows.slice(det.idx+1);
   for(const row of dataRows){
-    if(!row||!row.some(c=>String(c??'').trim()))continue;
+    if(!row||!row.some(c=>String((c===null||c===undefined?'':c)).trim()))continue;
     if(kind==='questions'){
       const text=cellVal(row,m.question);if(!text||normalizeHeader(text)===normalizeHeader((det.header||[])[m.question])){out.skipped++;continue}
       let options=[];if(m.options!==undefined)options=cellVal(row,m.options).split(/\r?\n|\||؛|;/).map(x=>x.trim()).filter(Boolean);
@@ -2180,7 +2188,7 @@ async function parseAnyFile(f){
   if(/<Workbook[\s>]/.test(text)){const s=parseSpreadsheetXml(text);if(s.length)return{format:'xml',sheets:s}}
   if(text.trim().startsWith('{')||text.trim().startsWith('[')){
     try{const j=JSON.parse(text);const arr=Array.isArray(j)?j:(j.students||j.questions||j.data||[]);
-      if(Array.isArray(arr)&&arr.length&&typeof arr[0]==='object'){const keys=[...new Set(arr.flatMap(o=>Object.keys(o)))];return{format:'json',sheets:[{name:f.name,rows:[keys,...arr.map(o=>keys.map(k=>o[k]??''))]}]}}}catch(e){}
+      if(Array.isArray(arr)&&arr.length&&typeof arr[0]==='object'){const keys=[...new Set(arr.flatMap(o=>Object.keys(o)))];return{format:'json',sheets:[{name:f.name,rows:[keys,...arr.map(o=>keys.map(k=>(o[k]===null||o[k]===undefined?'':o[k])))]}]}}}catch(e){}
   }
   const rows=parseCsv(text);
   if(rows.length&&rows.some(r=>r.length>1))return{format:/\t/.test(text)?'tsv':'csv/txt',sheets:[{name:f.name,rows}]};
@@ -2195,7 +2203,7 @@ function manualMappingHtml(sheetIdx,rows,det){
   for(let c=0;c<width;c++){
     let cur='';for(const [f,idx] of Object.entries(det.mapping))if(idx===c)cur=f;
     if((det.subjectCols||[]).some(s=>s.idx===c))cur='subjectGrade';
-    h+=`<div class="grow"><label>عمود ${c+1}: ${escapeHtml(String(hdr[c]??'').slice(0,30)||'—')}</label><select id="map-${sheetIdx}-${c}">`+MAP_FIELDS.map(([v,l])=>`<option value="${v}" ${v===cur?'selected':''}>${l}</option>`).join('')+'</select></div>';
+    h+=`<div class="grow"><label>عمود ${c+1}: ${escapeHtml(String((hdr[c]===null||hdr[c]===undefined?'':hdr[c])).slice(0,30)||'—')}</label><select id="map-${sheetIdx}-${c}">`+MAP_FIELDS.map(([v,l])=>`<option value="${v}" ${v===cur?'selected':''}>${l}</option>`).join('')+'</select></div>';
   }
   h+=`</div><p><button class="ghost" onclick="applyManualMapping(${sheetIdx})">إعادة التحليل بهذا الربط</button></p></details>`;
   return h;
@@ -2205,7 +2213,7 @@ function applyManualMapping(sheetIdx){
   const det=detectSheetSmart(raw.rows);const hdr=det.header||raw.rows[det.idx]||[];
   const mapping={},subjectCols=[];const width=Math.max(hdr.length,...raw.rows.slice(0,20).map(r=>r.length));
   for(let c=0;c<width;c++){const v=($('map-'+sheetIdx+'-'+c)||{}).value;if(!v)continue;
-    if(v==='subjectGrade')subjectCols.push({idx:c,subject:String(hdr[c]??'').trim()||('مادة '+(c+1))});else mapping[v]=c}
+    if(v==='subjectGrade')subjectCols.push({idx:c,subject:String((hdr[c]===null||hdr[c]===undefined?'':hdr[c])).trim()||('مادة '+(c+1))});else mapping[v]=c}
   pendingImport[sheetIdx]=entitiesFromMapping(raw.name,raw.rows,{idx:det.idx,mapping,subjectCols,header:hdr});
   renderImportPreview();
   msg('importMsg','أُعيد تحليل الورقة بربطك اليدوي. راجع المعاينة ثم أكّد.','good');
@@ -3096,7 +3104,7 @@ function designCtx(d,s){
   const phrase=(s&&s.teacherPhrase)||(($('teacherPhrase')||{}).value)||d.teacherPhrase||'';
   return {'اسم الطالب':s?s.name:'....................','الصف':(s&&s.className)||d.exam.className||'','رقم الجلوس':(s&&s.seat)||'—','المدرسة':d.exam.school||'المدرسة','المادة':d.exam.subject||'','النسبة':pct===null?'—':pct.toFixed(1)+'%','التقدير':pct===null?'—':gradeLabel(pct),'العام الدراسي':d.exam.year||'','الفصل الدراسي':d.exam.term||'','السبب':($('certReason2')||{}).value||'لتميّزه وتفوّقه الدراسي','عبارة المعلم':phrase,'التاريخ':new Date().toLocaleDateString('ar-YE'),'اللجنة':(s&&s.committee)||''};
 }
-function fillVars(text,ctx){return String(text??'').replace(/\{\{([^}]+)\}\}/g,(m,k)=>ctx[k.trim()]!==undefined?escapeHtml(ctx[k.trim()]):m)}
+function fillVars(text,ctx){return String((text===null||text===undefined?'':text)).replace(/\{\{([^}]+)\}\}/g,(m,k)=>ctx[k.trim()]!==undefined?escapeHtml(ctx[k.trim()]):m)}
 function certTemplateById(id){return CERT_TEMPLATES.find(t=>t.id===id)||CERT_TEMPLATES[0]}
 function certHtml(tpl,d,s,custom){
   const c=designCtx(d,s);
@@ -3139,7 +3147,7 @@ function docTemplateHtml(tpl,d,s,custom,opts){
   let content='';
   const type=tpl.docType||'generic';
   if(type==='results'){
-    const sorted=[...rows].sort((a,b)=>(studentPct(b)??-1)-(studentPct(a)??-1));
+    const sorted=[...rows].sort((a,b)=>((studentPct(b)===null||studentPct(b)===undefined?-1:studentPct(b)))-((studentPct(a)===null||studentPct(a)===undefined?-1:studentPct(a))));
     content=tbl(['الترتيب','اسم الطالب','رقم الجلوس','الصف','النسبة','التقدير'],sorted.map((x,i)=>`<tr><td>${i+1}</td>${nameCell(x)}<td>${escapeHtml(x.seat||'—')}</td><td>${escapeHtml(x.className||'')}</td><td><b>${pctOf(x)}</b></td><td>${gradeOf(x)}</td></tr>`).join(''));
   }else if(type==='attendance'||type==='rollcall'){
     const extra=type==='rollcall'?['حاضر','غائب','متأخر']:['الحالة','ملاحظات'];
@@ -3683,7 +3691,7 @@ function renderSchool(){
 function setStudentGender(i,g){const d=loadData();if(d.students[i]){d.students[i].gender=g;saveData(d);renderAll();msg('schoolMsg',`نُقل «${d.students[i].name}» إلى قسم ${g}.`,'good')}}
 function groupStudents(d,cn,g){return d.students.filter(s=>(s.className||'غير مصنّف')===cn&&normalizeGender(s.gender,s.name)===g)}
 function printGroupKashf(cn,g){
-  const d=loadData(),list=groupStudents(d,cn,g).map(s=>({s,p:studentPct(s)})).sort((a,b)=>(b.p??-1)-(a.p??-1));
+  const d=loadData(),list=groupStudents(d,cn,g).map(s=>({s,p:studentPct(s)})).sort((a,b)=>((b.p===null||b.p===undefined?-1:b.p))-((a.p===null||a.p===undefined?-1:a.p)));
   doPrint(d,`كشف نتائج ${cn} — ${g}`,`<p>المدرسة: ${escapeHtml(d.exam.school||'')} | العام الدراسي: ${escapeHtml(d.exam.year||'')} | الفصل: ${escapeHtml(d.exam.term||'')}</p>
   <table><tr><th>الترتيب</th><th>الاسم</th><th>رقم الجلوس</th><th>النسبة</th><th>التقدير</th><th>النتيجة</th></tr>
   ${list.map(({s,p},i)=>`<tr><td>${p===null?'—':i+1}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.seat||'')}</td><td>${p===null?'—':p.toFixed(1)+'%'}</td><td>${p===null?'—':gradeLabel(p)}</td><td>${p===null?'—':p>=50?'✅ ناجح':'❌ راسب'}</td></tr>`).join('')}</table>
@@ -3715,7 +3723,7 @@ function isAdminHeaderName(name){
 function extractAdminMeta(rows){
   const meta={};
   (rows||[]).slice(0,25).forEach(r=>(r||[]).forEach(c=>{
-    const s=String(c??'').trim();if(!s||s.length>120)return;
+    const s=String((c===null||c===undefined?'':c)).trim();if(!s||s.length>120)return;
     if(/الجمهورية اليمنية/.test(s))meta.country='الجمهورية اليمنية';
     if(/وزارة التربية/.test(s))meta.ministry=s;
     let m=s.match(/محافظة\s+([^\s:：،,]+(?:\s+[^\s:：،,]+)?)/);if(m&&/مكتب|محافظة/.test(s))meta.governorate=m[1].trim();
@@ -3772,11 +3780,11 @@ function buildKashf(d,cn,g,view){
   }else if(view==='fees'){
     head='<tr><th>م</th><th>اسم الطالب</th><th>رقم الجلوس</th><th>الرسوم</th><th>المدفوع</th><th>المتبقي</th><th>الإيصالات</th></tr>';
     rows=[['م','اسم الطالب','رقم الجلوس','الرسوم','المدفوع','المتبقي','الإيصالات']];
-    body=list.map(({s},i)=>{const fee=Number(s.feeAmount??d.feeDefault??0),paid=(s.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0);
+    body=list.map(({s},i)=>{const fee=Number(((s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===null||(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===undefined?0:(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount))),paid=(s.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0);
       const rec=(s.payments||[]).map(p=>(p.receipt?'#'+p.receipt+' ':'')+p.amount+(p.date?' ('+p.date+')':'')).join('، ');
       rows.push([i+1,s.name,s.seat||'',fee,paid,fee-paid,rec]);
       return `<tr><td>${i+1}</td><td class="kName">${escapeHtml(s.name)}</td><td>${escapeHtml(s.seat||'')}</td><td>${fee}</td><td>${paid}</td><td>${fee-paid}</td><td>${escapeHtml(rec)}</td></tr>`}).join('');
-    const tf=list.reduce((a,{s})=>a+Number(s.feeAmount??d.feeDefault??0),0),tp=list.reduce((a,{s})=>a+(s.payments||[]).reduce((x,p)=>x+Number(p.amount||0),0),0);
+    const tf=list.reduce((a,{s})=>a+Number(((s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===null||(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===undefined?0:(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount))),0),tp=list.reduce((a,{s})=>a+(s.payments||[]).reduce((x,p)=>x+Number(p.amount||0),0),0);
     body+=`<tr><th colspan="3">الإجمالي</th><th>${tf}</th><th>${tp}</th><th>${tf-tp}</th><th></th></tr>`;
   }else if(view==='totals'){
     head='<tr><th>م</th><th>اسم الطالب</th><th>رقم الجلوس</th><th>شهري</th><th>فصلي</th><th>نهائي</th><th>المحصلة</th><th>التقدير</th><th>النتيجة</th></tr>';
@@ -3870,7 +3878,7 @@ function addPayment(idx){
 }
 function deletePayment(idx,pi){const d=loadData(),s=d.students[idx];if(s&&s.payments){s.payments.splice(pi,1);saveData(d);renderAll()}}
 function editableKashfHtml(d,list){
-  const cellIn=(val,onch,type)=>`<input class="cellIn" type="${type||'text'}" value="${escapeHtml(val??'')}" onchange="${onch}">`;
+  const cellIn=(val,onch,type)=>`<input class="cellIn" type="${type||'text'}" value="${escapeHtml((val===null||val===undefined?'':val))}" onchange="${onch}">`;
   if(classView==='attendance'){
     const head=`<tr><th rowspan="2">م</th><th rowspan="2">اسم الطالب</th>${[1,2,3,4].map(w=>`<th colspan="5">الأسبوع ${['الأول','الثاني','الثالث','الرابع'][w-1]}</th>`).join('')}<th rowspan="2">غياب</th><th rowspan="2">هروب</th></tr><tr>${[0,1,2,3].map(()=>ATT_DAYS.map(x=>`<th>${x}</th>`).join('')).join('')}</tr>`;
     const body=list.map(({s,i},n)=>{const rec=attRecord(d,attMonth,s);const cells=Array.from({length:20},(_,c)=>rec[c]||'');
@@ -3881,12 +3889,12 @@ function editableKashfHtml(d,list){
     <p>عدد الغائبين: ${list.reduce((a,{s})=>a+Object.values(attRecord(d,attMonth,s)).filter(x=>x==='غ').length,0)} &nbsp; توقيع المعلم: ............................</p>`;
   }
   if(classView==='fees'){
-    const body=list.map(({s,i},n)=>{const fee=Number(s.feeAmount??d.feeDefault??0),paid=(s.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0);
+    const body=list.map(({s,i},n)=>{const fee=Number(((s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===null||(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===undefined?0:(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount))),paid=(s.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0);
       return `<tr><td>${n+1}</td><td class="kName">${cellIn(s.name,`editStudentField(${i},'name',this.value)`)}</td><td>${cellIn(s.seat||'',`editStudentField(${i},'seat',this.value)`)}</td>
       <td>${cellIn(fee,`editFee(${i},this.value)`,'number')}</td><td>${paid}</td><td>${fee-paid}</td>
       <td>${(s.payments||[]).map((p,pi)=>`<span class="pill">${p.receipt?'#'+escapeHtml(p.receipt)+' ':''}${p.amount} <button class="bad" style="padding:1px 7px" onclick="deletePayment(${i},${pi})">×</button></span>`).join(' ')}
       <button class="ok" style="padding:5px 10px" onclick="addPayment(${i})">+ دفعة/إيصال</button></td></tr>`}).join('');
-    const tf=list.reduce((a,{s})=>a+Number(s.feeAmount??d.feeDefault??0),0),tp=list.reduce((a,{s})=>a+(s.payments||[]).reduce((x,p)=>x+Number(p.amount||0),0),0);
+    const tf=list.reduce((a,{s})=>a+Number(((s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===null||(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===undefined?0:(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount))),0),tp=list.reduce((a,{s})=>a+(s.payments||[]).reduce((x,p)=>x+Number(p.amount||0),0),0);
     return `<p><button class="ghost" onclick="setClassFee()">تعيين رسوم موحدة لهذا القسم</button></p>
     <div class="kashfWrap"><table class="kashf"><thead><tr><th>م</th><th>اسم الطالب</th><th>رقم الجلوس</th><th>الرسوم</th><th>المدفوع</th><th>المتبقي</th><th>الإيصالات والدفعات</th></tr></thead>
     <tbody>${body}<tr><th colspan="3">الإجمالي</th><th>${tf}</th><th>${tp}</th><th>${tf-tp}</th><th></th></tr></tbody></table></div>`;
@@ -3970,9 +3978,9 @@ function kashfFieldValue(d,s,field,col,idx){
     case 'weighted':{const w=weightedResult(s,d.weights);return w.result===null?'':Math.round(w.result*10)/10}
     case 'absence':return Object.values(attRecord(d,attMonth,s)).filter(x=>x==='غ').length;
     case 'escape':return Object.values(attRecord(d,attMonth,s)).filter(x=>x==='هـ').length;
-    case 'fee':return Number(s.feeAmount??d.feeDefault??0);
+    case 'fee':return Number(((s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===null||(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===undefined?0:(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)));
     case 'paid':return (s.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0);
-    case 'remaining':return Number(s.feeAmount??d.feeDefault??0)-(s.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0);
+    case 'remaining':return Number(((s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===null||(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)===undefined?0:(s.feeAmount===null||s.feeAmount===undefined?d.feeDefault:s.feeAmount)))-(s.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0);
     default:return '';
   }
 }
@@ -3988,7 +3996,7 @@ function customKashfRows(d,k){
     const manual=(k.manual||{})[studentKey(s)]||{};
     rows.push(k.columns.map((c,ci)=>manual[ci]!==undefined?manual[ci]:kashfFieldValue(d,s,c.field,c,idx)));
   });
-  (k.extraRows||[]).forEach(r=>rows.push(k.columns.map((c,ci)=>(r.cells||{})[ci]??'')));
+  (k.extraRows||[]).forEach(r=>rows.push(k.columns.map((c,ci)=>((r.cells||{})[ci]===null||(r.cells||{})[ci]===undefined?'':(r.cells||{})[ci]))));
   return rows;
 }
 function customKashfStaticHtml(d,k){
@@ -4232,9 +4240,9 @@ function pvModel(d){
 function pvCellValue(d,m,row,col,idx){
   const e=m.edit,mk=row.id+'|'+col.id;
   if(e.manualCells[mk]!==undefined)return e.manualCells[mk];
-  if(row.pvExtra)return (e.extraRows[row.extraIdx].cells||{})[col.id]??'';
+  if(row.pvExtra)return ((e.extraRows[row.extraIdx].cells||{})[col.id]===null||(e.extraRows[row.extraIdx].cells||{})[col.id]===undefined?'':(e.extraRows[row.extraIdx].cells||{})[col.id]);
   if(col.extra)return '';
-  if(row.kashfExtra)return ((m.kashf.extraRows[row.extraIdx]||{}).cells||{})[col.ci]??'';
+  if(row.kashfExtra)return (((m.kashf.extraRows[row.extraIdx]||{}).cells||{})[col.ci]===null||((m.kashf.extraRows[row.extraIdx]||{}).cells||{})[col.ci]===undefined?'':((m.kashf.extraRows[row.extraIdx]||{}).cells||{})[col.ci]);
   const s=d.students[row.studentIdx];if(!s)return '';
   if(col.field==='att')return attRecord(d,attMonth,s)[col.cell]||'';
   if(col.field==='receipts')return (s.payments||[]).map(p=>(p.receipt?'#'+p.receipt+' ':'')+p.amount).join('، ');
@@ -6434,7 +6442,7 @@ function aiAnalyze(d,g){
 }
 function aiBalancedCommittees(d,g,capacity){
   capacity=Math.max(1,Number(capacity)||20);
-  const list=aiStudents(d,g).map(s=>({s,p:aiPct(s)??50})).sort((a,b)=>b.p-a.p);
+  const list=aiStudents(d,g).map(s=>({s,p:(aiPct(s)===null||aiPct(s)===undefined?50:aiPct(s))})).sort((a,b)=>b.p-a.p);
   const count=Math.max(1,Math.ceil(list.length/capacity));
   const groups=Array.from({length:list.length?count:0},(_,i)=>({name:'لجنة '+g+' '+(i+1),students:[],sum:0}));
   list.forEach((x,i)=>{
@@ -6461,7 +6469,7 @@ function aiSuggestedQuestions(subject,className){
   const key=Object.keys(AI_QUESTION_BANK).find(k=>String(subject||'').includes(k))||'رياضيات';
   return{subject:key,className:className||'',questions:AI_QUESTION_BANK[key].map((text,i)=>({text,type:i%2?'essay':'short',marks:5,answer:'',options:[]}))};
 }
-function aiEsc(x){return escapeHtml(String(x??''))}
+function aiEsc(x){return escapeHtml(String((x===null||x===undefined?'':x)))}
 function aiList(items,fmt){return items.length?'<ul>'+items.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="mut">لا شيء هنا — أحسنت ✅</p>'}
 function aiRender(kind){
   const d=loadData(),a=aiAnalyze(d,activeGender);
@@ -6611,7 +6619,7 @@ syncGenderUi();
     var m=d.schoolMeta||{},e=d.exam||{};
     var subjects=[...new Set(students.flatMap(function(x){return (x.grades||[]).map(function(g){return g.subject}).filter(Boolean)}))]
       .filter(function(x){return !/شهري|فصلي|نهائي/.test(x)}).slice(0,8);
-    var sorted=[...students].sort(function(a,b){return (studentPct(b)??-1)-(studentPct(a)??-1)});
+    var sorted=[...students].sort(function(a,b){return ((studentPct(b)===null||studentPct(b)===undefined?-1:studentPct(b)))-((studentPct(a)===null||studentPct(a)===undefined?-1:studentPct(a)))});
     var rows=sorted.map(function(x,i){
       var p=studentPct(x),gs=x.grades||[];
       var sum=gs.reduce(function(a,g){return a+(Number(g.score)||0)},0),max=gs.reduce(function(a,g){return a+(Number(g.max)||0)},0);
@@ -7634,7 +7642,7 @@ syncGenderUi();
   }
   function results30Html(tpl,d,students,mahsala){
     var c=designCtx(d,null),subjects=subjectsOf(students);
-    var sorted=[...students].sort(function(a,b){return (studentPct(b)??-1)-(studentPct(a)??-1)});
+    var sorted=[...students].sort(function(a,b){return ((studentPct(b)===null||studentPct(b)===undefined?-1:studentPct(b)))-((studentPct(a)===null||studentPct(a)===undefined?-1:studentPct(a)))});
     var pass=0,fail=0;
     var rows=sorted.map(function(x,i){
       var p=studentPct(x),gs=x.grades||[];

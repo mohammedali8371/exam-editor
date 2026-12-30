@@ -26,6 +26,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.zip.Inflater;
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -228,6 +230,26 @@ public class MainActivity extends Activity {
                     Toast.makeText(MainActivity.this, "تعذّر فتح الرابط، انسخ الرقم وتواصل يدوياً", Toast.LENGTH_LONG).show();
                 }
             });
+        }
+
+        /** Inflate raw DEFLATE data (base64 in/out) for old Android 7 WebViews. */
+        @JavascriptInterface
+        public String inflateBase64(final String base64Content) throws Exception {
+            byte[] input = Base64.decode(base64Content, Base64.DEFAULT);
+            Inflater inflater = new Inflater(true);
+            inflater.setInput(input);
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            while (!inflater.finished()) {
+                int n = inflater.inflate(buf);
+                if (n == 0) {
+                    if (inflater.needsInput() || inflater.needsDictionary()) break;
+                } else {
+                    out.write(buf, 0, n);
+                }
+            }
+            inflater.end();
+            return Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
         }
 
         @JavascriptInterface
