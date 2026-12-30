@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.mohammedalbakhti.exameditor"
-    android:versionCode="22"
-    android:versionName="4.0">
+    android:versionCode="23"
+    android:versionName="4.1">
 
-    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
 
     <!-- No INTERNET permission: the app works fully offline. -->
     <application
-        android:label="المحرر الشامل للامتحانات"
+        android:label="المعلم الذكي"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/AppTheme"
