@@ -13,7 +13,7 @@ assert(!html.includes('ملف XLSB الثنائي لا يُقرأ مباشرة')
 assert(readme.includes('الإصدار 4.1'), 'readme 4.1');
 assert(manifest.includes('android:versionCode="23"') && manifest.includes('android:versionName="4.1"'), 'manifest 4.1');
 
-let script = html.match(/<script>([\s\S]*)<\/script>/)[1];
+let script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
 const el = () => ({ classList: { toggle() {}, add() {}, remove() {} }, style: {}, value: '',
   innerHTML: '', textContent: '', files: [], dataset: {}, setAttribute() {} });
 globalThis.document = { getElementById: () => el(), querySelectorAll: () => [], createElement: () => el() };
