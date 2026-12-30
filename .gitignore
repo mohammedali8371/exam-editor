@@ -19,3 +19,9 @@ work-env/browsers/
 *.apk
 *.zip
 screenshots/
+
+# Gradle build outputs and machine-local Android SDK configuration
+.gradle/
+android/.gradle/
+android/app/build/
+android/local.properties
