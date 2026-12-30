@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.mohammedalbakhti.schoolplatform'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.mohammedalbakhti.schoolplatform'
+        minSdk 24
+        targetSdk 28
+        versionCode 1
+        versionName '1.0.0'
+    }
+    sourceSets { main { assets.srcDirs = ['src/main/assets'] } }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}
+tasks.register('syncSchoolWeb', Copy) {
+    from(rootProject.file('../index.html'))
+    into(file('src/main/assets/www'))
+    rename { 'index.html' }
+}
+tasks.named('preBuild').configure { dependsOn('syncSchoolWeb') }
