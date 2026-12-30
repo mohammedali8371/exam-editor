@@ -16,7 +16,7 @@ assert(manifest.includes('android:versionCode="23"') && manifest.includes('andro
 let script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
 const el = () => ({ classList: { toggle() {}, add() {}, remove() {} }, style: {}, value: '',
   innerHTML: '', textContent: '', files: [], dataset: {}, setAttribute() {} });
-globalThis.document = { getElementById: () => el(), querySelectorAll: () => [], createElement: () => el() };
+globalThis.document = { head: { appendChild() {} }, getElementById: () => el(), querySelectorAll: () => [], createElement: () => el() };
 globalThis.localStorage = { _: {}, getItem(k) { return this._[k] ?? null; },
   setItem(k, v) { this._[k] = v; }, removeItem(k) { delete this._[k]; } };
 Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'Test', platform: 'Test',
