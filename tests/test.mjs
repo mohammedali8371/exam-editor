@@ -1,14 +1,18 @@
 import fs from 'fs';
-const html=fs.readFileSync(process.env.HOME+'/workspace/exam-editor/app/index.html','utf8');
-let script=html.match(/<script>([\s\S]*)<\/script>/)[1];
+const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
+let script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 // stubs
-const el=()=>({classList:{toggle(){},add(){},remove(){}},style:{},value:'',innerHTML:'',textContent:'',files:[],dataset:{}});
-globalThis.document={getElementById:()=>el(),querySelectorAll:()=>[],createElement:()=>el()};
+const el=()=>({classList:{toggle(){},add(){},remove(){},contains:()=>false},style:{},value:'',innerHTML:'',textContent:'',files:[],dataset:{},children:[],setAttribute(){},getAttribute:()=>null,appendChild(c){this.children.push(c);return c},insertBefore(c){this.children.push(c);return c},remove(){},focus(){},click(){},querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}});
+globalThis.document={head:el(),body:el(),getElementById:()=>el(),querySelector:()=>el(),querySelectorAll:()=>[],createElement:()=>el(),addEventListener(){}};
 globalThis.localStorage={_:{},getItem(k){return this._[k]??null},setItem(k,v){this._[k]=v}};
 Object.defineProperty(globalThis,'navigator',{value:{userAgent:'TestBrowser',platform:'TestOS',clipboard:{writeText:async()=>{}}}});
 globalThis.screen={width:1080,height:1920};
-globalThis.window={print(){}};
+globalThis.window=globalThis;globalThis.addEventListener=()=>{};globalThis.removeEventListener=()=>{};globalThis.scrollTo=()=>{};globalThis.matchMedia=()=>({matches:false,addEventListener(){}});globalThis.history={pushState(){},back(){}};globalThis.location={href:'https://exam-editor.local/',reload(){}};globalThis.print=()=>{};globalThis.MutationObserver=class{observe(){}disconnect(){}};globalThis.IntersectionObserver=class{observe(){}disconnect(){}};globalThis.ResizeObserver=class{observe(){}disconnect(){}};globalThis.requestAnimationFrame=f=>setTimeout(f,0);
 script=script.replace("showOnly('authView');","");
+const __kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+const __pubJwk=await crypto.subtle.exportKey('jwk',__kp.publicKey);
+script=script.replace(/"x": "[^"]+"/,'"x": "'+__pubJwk.x+'"').replace(/"y": "[^"]+"/,'"y": "'+__pubJwk.y+'"');
+
 const api=new Function(script+`;return {rowsToEntities,parseCsv,signActivationCode,verifyActivationCode,unzipEntries,inflate,hashPassword,deviceFingerprint};`)();
 let pass=0,fail=0;
 const check=(name,cond)=>{console.log((cond?'PASS':'FAIL')+' '+name);cond?pass++:fail++};
@@ -35,15 +39,14 @@ check('3 students + 3 grades',s.students.length===3&&s.grades.length===3);
 check('grade values',s.grades[0].score===45&&s.grades[0].max===50&&s.grades[0].subject==='الرياضيات');
 
 // xlsx zip reading
-const buf=fs.readFileSync(process.env.HOME+'/workspace/exam-editor/tests/sample.xlsx');
+const buf=fs.readFileSync(new URL('./sample.xlsx',import.meta.url));
 const entries=await api.unzipEntries(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength));
 check('xlsx entries found',!!entries['xl/workbook.xml']&&Object.keys(entries).some(k=>k.includes('worksheets')));
 const wbXml=new TextDecoder().decode(await api.inflate(entries['xl/workbook.xml']));
 check('xlsx workbook inflated',wbXml.includes('الأسئلة'));
 
 // activation crypto
-const privJwk=JSON.parse(fs.readFileSync(process.env.HOME+'/workspace/exam-editor/developer-only/developer-private-key.json','utf8'));
-const priv=await crypto.subtle.importKey('jwk',privJwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+const priv=__kp.privateKey; // مفتاح مؤقت للاختبار فقط، لا سر حقيقي
 const fp=await api.deviceFingerprint();
 check('fingerprint format',/^[0-9A-F]{4}(-[0-9A-F]{4}){3}$/.test(fp));
 const code=await api.signActivationCode(priv,'teacher@example.com',fp,0);

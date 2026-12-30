@@ -14,16 +14,31 @@ assert(readme.includes('الإصدار 4.1'), 'readme 4.1');
 assert(manifest.includes('android:versionCode="23"') && manifest.includes('android:versionName="4.1"'), 'manifest 4.1');
 
 let script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
-const el = () => ({ classList: { toggle() {}, add() {}, remove() {} }, style: {}, value: '',
-  innerHTML: '', textContent: '', files: [], dataset: {}, setAttribute() {} });
-globalThis.document = { head: { appendChild() {} }, getElementById: () => el(), querySelectorAll: () => [], createElement: () => el() };
+const el = () => ({ classList: { toggle() {}, add() {}, remove() {}, contains: () => false }, style: {}, value: '',
+  innerHTML: '', textContent: '', files: [], dataset: {}, children: [],
+  setAttribute() {}, getAttribute: () => null, appendChild(c) { this.children.push(c); return c; },
+  insertBefore(c) { this.children.push(c); return c; }, remove() {}, focus() {}, click() {},
+  querySelector: () => null, querySelectorAll: () => [], addEventListener() {} });
+globalThis.document = { head: el(), body: el(), getElementById: () => el(),
+  querySelector: () => el(), querySelectorAll: () => [], createElement: () => el(),
+  addEventListener() {} };
 globalThis.localStorage = { _: {}, getItem(k) { return this._[k] ?? null; },
   setItem(k, v) { this._[k] = v; }, removeItem(k) { delete this._[k]; } };
 Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'Test', platform: 'Test',
   clipboard: { writeText: async () => {} } } });
 globalThis.screen = { width: 1080, height: 1920 };
 globalThis.window = globalThis;
+globalThis.addEventListener = () => {};
+globalThis.removeEventListener = () => {};
+globalThis.scrollTo = () => {};
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
+globalThis.history = { pushState() {}, back() {} };
+globalThis.location = { href: 'https://exam-editor.local/', reload() {} };
 globalThis.print = () => {};
+globalThis.MutationObserver = class { observe() {} disconnect() {} };
+globalThis.IntersectionObserver = class { observe() {} disconnect() {} };
+globalThis.ResizeObserver = class { observe() {} disconnect() {} };
+globalThis.requestAnimationFrame = fn => setTimeout(fn, 0);
 script = script.replace("showOnly('authView');", '');
 const api = new Function(script + ';return {parseAnyFile:window.parseAnyFile,parseXls,excel40:window.__excel40};')();
 const file = (name, bytes) => ({ name, arrayBuffer: async () =>

@@ -1,12 +1,16 @@
 import fs from 'fs';
-const html=fs.readFileSync(process.env.HOME+'/workspace/exam-editor/app/index.html','utf8');
-let script=html.match(/<script>([\s\S]*)<\/script>/)[1];
-const el=()=>({classList:{toggle(){},add(){},remove(){}},style:{},value:'',innerHTML:'',textContent:'',files:[],dataset:{}});
-globalThis.document={getElementById:()=>el(),querySelectorAll:()=>[],createElement:()=>el()};
+const html=fs.readFileSync(new URL('../app/index.html',import.meta.url),'utf8');
+let script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
+const el=()=>({classList:{toggle(){},add(){},remove(){},contains:()=>false},style:{},value:'',innerHTML:'',textContent:'',files:[],dataset:{},children:[],setAttribute(){},getAttribute:()=>null,appendChild(c){this.children.push(c);return c},insertBefore(c){this.children.push(c);return c},remove(){},focus(){},click(){},querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}});
+globalThis.document={head:el(),body:el(),getElementById:()=>el(),querySelector:()=>el(),querySelectorAll:()=>[],createElement:()=>el(),addEventListener(){}};
 globalThis.localStorage={_:{},getItem(k){return this._[k]??null},setItem(k,v){this._[k]=v},removeItem(k){delete this._[k]}};
 Object.defineProperty(globalThis,'navigator',{value:{userAgent:'Test',platform:'Test',clipboard:{writeText:async()=>{}}}});
-globalThis.screen={width:1080,height:1920};globalThis.window={print(){}};
+globalThis.screen={width:1080,height:1920};globalThis.window=globalThis;globalThis.addEventListener=()=>{};globalThis.removeEventListener=()=>{};globalThis.scrollTo=()=>{};globalThis.matchMedia=()=>({matches:false,addEventListener(){}});globalThis.history={pushState(){},back(){}};globalThis.location={href:'https://exam-editor.local/',reload(){}};globalThis.print=()=>{};globalThis.MutationObserver=class{observe(){}disconnect(){}};globalThis.IntersectionObserver=class{observe(){}disconnect(){}};globalThis.ResizeObserver=class{observe(){}disconnect(){}};globalThis.requestAnimationFrame=f=>setTimeout(f,0);
 script=script.replace("showOnly('authView');","");
+const __kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+const __pubJwk=await crypto.subtle.exportKey('jwk',__kp.publicKey);
+script=script.replace(/"x": "[^"]+"/,'"x": "'+__pubJwk.x+'"').replace(/"y": "[^"]+"/,'"y": "'+__pubJwk.y+'"');
+
 const api=new Function(script+`;return {rowsToEntities,parseCsv,parseAnyFile,signOpenToken,verifyOpenToken,isOpenMode,decodeTextSmart};`)();
 let pass=0,fail=0;const check=(n,c)=>{console.log((c?'PASS':'FAIL')+' '+n);c?pass++:fail++};
 
@@ -29,8 +33,7 @@ const cp1256=Buffer.from([0xC7,0xE1,0xC7,0xD3,0xE3,0x2C,0xC7,0xE1,0xCF,0xD1,0xCC
 check('windows-1256 decode',api.decodeTextSmart(cp1256.buffer.slice(cp1256.byteOffset,cp1256.byteOffset+cp1256.length)).includes('الاسم'));
 
 // open mode token
-const privJwk=JSON.parse(fs.readFileSync(process.env.HOME+'/workspace/exam-editor/developer-only/developer-private-key.json','utf8'));
-const priv=await crypto.subtle.importKey('jwk',privJwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+const priv=__kp.privateKey; // مفتاح مؤقت للاختبار فقط، لا سر حقيقي
 const tok=await api.signOpenToken(priv,0);
 check('open token verifies',await api.verifyOpenToken(tok)===true);
 check('tampered open token rejected',await api.verifyOpenToken(tok.slice(0,-4)+'AAAA')===false);
