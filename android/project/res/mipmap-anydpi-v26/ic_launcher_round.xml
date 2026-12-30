@@ -2,5 +2,5 @@
 <!-- Smart Teacher: original book and graduation-cap mark -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background"/>
-    <foreground><inset android:drawable="@drawable/ic_smart_teacher_foreground" android:inset="0%"/></foreground>
+    <foreground><inset android:drawable="@drawable/ic_smart_teacher_foreground" android:inset="10%"/></foreground>
 </adaptive-icon>

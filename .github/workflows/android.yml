@@ -46,20 +46,27 @@ jobs:
       - name: Run project tests
         shell: bash
         run: |
-          mkdir -p "$HOME/workspace"
-          ln -s "$GITHUB_WORKSPACE" "$HOME/workspace/exam-editor"
           for test in tests/*.mjs; do
             echo "Running $test"
             node "$test"
           done
 
-      - name: Build Android APK
-        run: gradle --no-daemon :app:assembleDebug
+      - name: Build Android APKs (debug + unsigned release)
+        working-directory: android
+        run: gradle --no-daemon :app:assembleDebug :app:assembleRelease
 
-      - name: Upload installable debug APK
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: smart-teacher-4.1-android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload unsigned release APK (signed locally by developer)
+        uses: actions/upload-artifact@v4
+        with:
+          name: smart-teacher-4.1-android-release-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
           retention-days: 30
