@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(m=>m[1]);
+assert.ok(scripts.length>0,'inline application script exists');
+for(const [i,script] of scripts.entries()) new vm.Script(script,{filename:'index.html:inline-'+i});
+for(const id of ['students','teachers','classes','exams','grades','control','designer','certificates','attendance','accounts','assistant','settings']) assert.ok(html.includes('data-page="'+id+'"'),'missing navigation: '+id);
+assert.ok(html.includes("localStorage.setItem(KEY"),'local persistence missing');
+assert.ok(html.includes('function backup()'),'backup missing');
+assert.ok(html.includes('function restore('),'restore missing');
+console.log('Unified school app smoke checks passed');
