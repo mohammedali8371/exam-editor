@@ -1,0 +1,46 @@
+name: Unified School Android Build
+on:
+  push:
+    branches: [unified-school-platform]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Validate web app
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node unified-school/tests/smoke.mjs
+      - name: Build APKs
+        working-directory: unified-school/android
+        run: gradle --no-daemon :app:assembleDebug :app:assembleRelease
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-school-debug-unsigned
+          path: unified-school/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload release APK (unsigned)
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-school-release-unsigned
+          path: unified-school/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 30
