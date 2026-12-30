@@ -10,3 +10,8 @@ assert.ok(html.includes("localStorage.setItem(KEY"),'local persistence missing')
 assert.ok(html.includes('function backup()'),'backup missing');
 assert.ok(html.includes('function restore('),'restore missing');
 console.log('Unified school app smoke checks passed');
+assert.ok(html.includes('مكتبة القوالب والنماذج'),'template library navigation missing');
+assert.ok(html.includes('function previewAdvancedPaper()'),'advanced exam preview missing');
+assert.ok(html.includes('function importStudentsCSV('),'CSV import missing');
+assert.ok(html.includes('function exportStudentsCSV()'),'CSV export missing');
+assert.ok(html.includes('function useTemplate('),'template loading missing');
