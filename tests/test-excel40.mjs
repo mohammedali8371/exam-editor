@@ -10,7 +10,7 @@ for (const x of ['الإصدار 4.1', 'parseXlsb40', 'parseDif40', 'parseSlk40'
   'الشهائد بطير مدرستي', 'حقوق المهندس محمد البخيتي المقفلة'])
   assert(html.includes(x), x);
 assert(!html.includes('ملف XLSB الثنائي لا يُقرأ مباشرة'), 'XLSB لم يعد مرفوضاً');
-assert(readme.includes('الإصدار 4.0'), 'readme 4.0');
+assert(readme.includes('الإصدار 4.1'), 'readme 4.1');
 assert(manifest.includes('android:versionCode="23"') && manifest.includes('android:versionName="4.1"'), 'manifest 4.1');
 
 let script = html.match(/<script>([\s\S]*)<\/script>/)[1];
