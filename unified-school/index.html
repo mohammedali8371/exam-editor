@@ -71,7 +71,64 @@ function tableSimple(data,keys,labels,k){return data.length?'<div class="tablewr
 let qCount=0;function addQuestion(){qCount++;let d=document.createElement('div');d.className='field';d.innerHTML='<label>السؤال '+qCount+'</label><textarea rows="2" placeholder="اكتب نص السؤال..."></textarea>';document.getElementById('questions').appendChild(d)}
 function previewPaper(){let qs=[...document.querySelectorAll('#questions textarea')].map((e,i)=>'<p><b>السؤال '+(i+1)+':</b> '+esc(e.value)+'</p><div style="height:65px"></div>').join('');printDoc('<h2>'+esc(db.school.name)+'</h2><h2>'+esc(val('paperTitle'))+'</h2><p>'+esc(val('paperInstructions'))+'</p><hr>'+qs)}
 function printCertificate(){printDoc('<div style="border:7px double #b28b3e;padding:35px;text-align:center"><h1>'+esc(db.school.name)+'</h1><h2>شهادة تقدير ونتيجة</h2><p>تشهد إدارة المدرسة بأن الطالب/ة</p><h2>'+esc(val('certName'))+'</h2><p>الصف: '+esc(val('certClass'))+'</p><p>العام الدراسي: '+esc(val('certYear'))+'</p><h2>'+esc(val('certResult'))+'</h2><p>مدير المدرسة: '+esc(db.school.principal)+'</p></div>')}
-function printDoc(html){let w=window.open('','_blank');if(!w)return toast('اسمح بفتح نافذة الطباعة');w.document.write('<html dir="rtl"><meta charset="utf-8"><title>طباعة</title><style>body{font-family:Tahoma,Arial;padding:25px;color:#111}h2{text-align:center}p{line-height:2}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:8px}</style><body>'+html+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),400)}
+function printDoc(html){let w=window.open('','_blank');if(!w)return toast('اسمح بفتح نافذة الطباعة');w.document.write('<html dir="rtl"><meta charset="utf-8"><title>طباعة</title><style>body{font-family:Tahoma,Arial;padding:25px;color:#111}h2{text-align:center}p{line-height:2}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:8px}</style><body>'+html+'
+<script id="unified-school-upgrade">
+/* Functional template library, editable exam designer, and student CSV tools */
+db.templates = db.templates || [
+ {id:'monthly',name:'اختبار شهري',category:'اختبارات',desc:'نموذج اختبار شهري بترويسة المدرسة وبيانات الطالب.',title:'اختبار شهري'},
+ {id:'term',name:'اختبار نهاية الفصل',category:'اختبارات',desc:'اختبار ختامي مع زمن ودرجة وتعليمات.',title:'اختبار نهاية الفصل الدراسي'},
+ {id:'diagnostic',name:'اختبار تشخيصي',category:'اختبارات',desc:'قياس المستوى القبلي للطلاب.',title:'اختبار تشخيصي'},
+ {id:'student-register',name:'استمارة تسجيل طالب',category:'شؤون الطلاب',desc:'بيانات الطالب وولي الأمر والصف.',title:'استمارة تسجيل طالب'},
+ {id:'attendance',name:'كشف الحضور والغياب',category:'السجلات',desc:'كشف يومي لتوثيق حضور الطلاب.',title:'كشف الحضور والغياب'},
+ {id:'grade-sheet',name:'كشف رصد الدرجات',category:'الكنترول',desc:'جدول درجات قابل للطباعة.',title:'كشف رصد الدرجات'},
+ {id:'teacher-plan',name:'تحضير درس يومي',category:'سجلات المعلم',desc:'الأهداف والوسائل والتمهيد وسير الدرس والتقويم.',title:'تحضير درس يومي'},
+ {id:'meeting',name:'محضر اجتماع',category:'الإدارة المدرسية',desc:'موضوع الاجتماع والحضور والتوصيات.',title:'محضر اجتماع'},
+ {id:'certificate',name:'شهادة شكر وتقدير',category:'الشهادات',desc:'شهادة قابلة لتعديل الاسم والسبب.',title:'شهادة شكر وتقدير'},
+ {id:'transfer',name:'طلب نقل طالب',category:'شؤون الطلاب',desc:'طلب نقل وبيانات المدرسة والطالب.',title:'طلب نقل طالب'}
+];
+db.students = db.students || []; db.templates = db.templates || [];
+if(!titles.templates) titles.templates='مكتبة القوالب والنماذج';
+const nav=document.getElementById('nav');
+if(nav && !nav.querySelector('[data-page="templates"]')) {
+ const b=document.createElement('button'); b.className='nav'; b.dataset.page='templates'; b.innerHTML='<i>🗃</i><span>القوالب والنماذج</span>'; b.onclick=()=>openPage('templates');
+ const designer=nav.querySelector('[data-page="designer"]'); designer.after(b);
+}
+const baseRender=render;
+render=function(p){
+ if(p==='templates'){
+  const cats=[...new Set(db.templates.map(t=>t.category))];
+  document.getElementById('view').innerHTML='<div class="panel"><div class="panel-head"><h2>مكتبة النماذج المدرسية</h2><button class="btn light" onclick="addCustomTemplate()">＋ قالب خاص</button></div><p class="muted">نماذج قابلة للتعديل والطباعة. النماذج المعروضة نماذج عامة قابلة للتخصيص وليست وثائق رسمية معتمدة.</p>'+cats.map(c=>'<h3>'+esc(c)+'</h3><div class="tiles">'+db.templates.filter(t=>t.category===c).map(t=>'<article class="tile"><div class="ico">📄</div><b>'+esc(t.name)+'</b><small>'+esc(t.desc)+'</small><div class="row" style="margin-top:12px"><button class="btn" onclick="useTemplate(\''+esc(t.id)+'\')">استخدام القالب</button><button class="btn danger" onclick="removeTemplate(\''+esc(t.id)+'\')">حذف</button></div></article>').join('')+'</div>').join('')+'</div>';
+  return;
+ }
+ if(p==='designer'){
+  document.getElementById('view').innerHTML='<div class="panel"><h2>مصمم الاختبارات والنماذج</h2><p class="muted">تحكم في الورقة والخط والأسئلة ودرجاتها ومساحات الإجابة.</p><div class="formgrid">'+field('عنوان الورقة','paperTitle','اختبار تحريري')+field('المادة','paperSubject','')+field('الصف','paperClass','')+field('الزمن بالدقائق','paperTime','60','number')+field('الدرجة النهائية','paperTotal','40','number')+'<div class="field"><label>حجم الورق</label><select id="paperSize"><option>A4</option><option>A5</option><option>Letter</option></select></div><div class="field"><label>اتجاه الورقة</label><select id="paperOrientation"><option value="portrait">عمودي</option><option value="landscape">أفقي</option></select></div><div class="field"><label>نوع الخط</label><select id="paperFont"><option>Tahoma</option><option>Arial</option><option>serif</option></select></div><div class="field"><label>حجم الخط</label><input id="paperFontSize" type="number" min="10" max="24" value="14"></div><div class="field"><label>الهوامش (مم)</label><input id="paperMargin" type="number" min="5" max="30" value="15"></div></div><div class="field"><label>تعليمات الاختبار</label><textarea id="paperInstructions" rows="2">أجب عن جميع الأسئلة بخط واضح.</textarea></div><div class="panel" style="background:#f7f9fc"><div class="panel-head"><h2>الأسئلة</h2><span class="pill" id="qCount">0 سؤال</span></div><div id="questions"></div><div class="row"><button class="btn light" onclick="addAdvancedQuestion()">＋ سؤال جديد</button><button class="btn" onclick="previewAdvancedPaper()">معاينة وطباعة PDF</button></div></div></div>';
+  addAdvancedQuestion(); return;
+ }
+ if(p==='students'){
+  baseRender(p);
+  const panel=document.querySelector('#view .panel');
+  if(panel){const tools=document.createElement('div');tools.className='row';tools.style.marginTop='12px';tools.innerHTML='<button class="btn light" onclick="exportStudentsCSV()">تصدير الطلاب CSV</button><label class="btn light" for="studentCsv">استيراد CSV</label><input id="studentCsv" type="file" accept=".csv,text/csv" hidden onchange="importStudentsCSV(event)"><span class="muted">الأعمدة: الاسم، الصف، الشعبة، هاتف ولي الأمر</span>';panel.append(tools)}
+  return;
+ }
+ baseRender(p);
+};
+let advancedQ=0;
+function addAdvancedQuestion(){advancedQ++;const root=document.getElementById('questions');if(!root)return;const id='advq'+advancedQ;const d=document.createElement('div');d.className='panel';d.style.padding='12px';d.dataset.question=id;d.innerHTML='<div class="formgrid"><div class="field"><label>نوع السؤال</label><select class="qtype"><option>سؤال مقالي</option><option>اختيار من متعدد</option><option>صح أو خطأ</option><option>أكمل الفراغ</option><option>علل</option><option>عرف</option><option>اذكر</option><option>قارن</option><option>صل بين العمودين</option><option>مسألة رياضية</option></select></div><div class="field"><label>الدرجة</label><input class="qpoints" type="number" min="0" value="5"></div></div><div class="field"><label>نص السؤال</label><textarea class="qtext" rows="2" placeholder="اكتب السؤال هنا"></textarea></div><div class="field"><label>مساحة الإجابة (أسطر)</label><input class="qlines" type="number" min="0" max="20" value="3"></div><button class="btn danger" onclick="this.closest('[data-question]').remove();updateQCount()">حذف السؤال</button>';root.append(d);updateQCount()}
+function updateQCount(){const e=document.getElementById('qCount');if(e)e.textContent=document.querySelectorAll('#questions [data-question]').length+' سؤال'}
+function useTemplate(id){const t=db.templates.find(x=>x.id===id);if(!t)return;if(id==='certificate'){openPage('certificates');return}openPage('designer');document.getElementById('paperTitle').value=t.title;document.getElementById('paperInstructions').value='يرجى قراءة التعليمات والإجابة بخط واضح.';toast('تم تحميل القالب، يمكنك تعديله الآن')}
+function addCustomTemplate(){const name=prompt('اسم القالب الجديد');if(!name?.trim())return;const desc=prompt('وصف مختصر للقالب')||'قالب مخصص';db.templates.push({id:'custom-'+Date.now(),name:name.trim(),desc,category:'قوالب خاصة',title:name.trim()});save();openPage('templates')}
+function removeTemplate(id){if(!confirm('حذف هذا القالب من مكتبتك؟'))return;db.templates=db.templates.filter(t=>t.id!==id);save();openPage('templates')}
+function previewAdvancedPaper(){
+ const questions=[...document.querySelectorAll('#questions [data-question]')].map((el,i)=>{const type=el.querySelector('.qtype').value,txt=el.querySelector('.qtext').value,pts=Number(el.querySelector('.qpoints').value)||0,lines=Math.min(20,Math.max(0,Number(el.querySelector('.qlines').value)||0));return '<section style="break-inside:avoid;margin:18px 0"><b>السؤال '+(i+1)+' ('+esc(type)+'):</b> '+esc(txt)+' <b>('+pts+' درجات)</b>'+Array.from({length:lines},()=>'<div style="height:27px;border-bottom:1px dotted #777"></div>').join('')+'</section>'}).join('');
+ if(!questions)return toast('أضف سؤالاً واحداً على الأقل');
+ const size=val('paperSize')||'A4',orient=val('paperOrientation')||'portrait',font=val('paperFont')||'Tahoma',fs=Math.min(24,Math.max(10,Number(val('paperFontSize'))||14)),margin=Math.min(30,Math.max(5,Number(val('paperMargin'))||15));
+ const html='<style>@page{size:'+size+' '+orient+';margin:'+margin+'mm}body{font-family:'+font+';font-size:'+fs+'pt}header{text-align:center;border-bottom:2px solid #222;padding-bottom:12px;margin-bottom:16px}.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.answer{margin-top:15px}</style><header><h2>'+esc(db.school.name)+'</h2><h2>'+esc(val('paperTitle'))+'</h2><div class="meta"><span>المادة: '+esc(val('paperSubject'))+'</span><span>الصف: '+esc(val('paperClass'))+'</span><span>الزمن: '+esc(val('paperTime'))+' دقيقة</span><span>الدرجة: '+esc(val('paperTotal'))+'</span></div><p>اسم الطالب: .............................................. الشعبة: ............</p></header><p>'+esc(val('paperInstructions'))+'</p>'+questions+'<p style="text-align:center;margin-top:25px">انتهت الأسئلة — مع تمنياتنا بالتوفيق</p>';
+ printDoc(html);
+}
+function exportStudentsCSV(){const lines=[['الاسم','الصف','الشعبة','هاتف ولي الأمر'],...db.students.map(s=>[s.v0,s.v1,s.v2,s.v3])];const csv='\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='students.csv';a.click();URL.revokeObjectURL(u)}
+function importStudentsCSV(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const lines=String(r.result).replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);let added=0;for(const line of lines.slice(1)){const cols=line.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)||[];const vals=cols.map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"').trim());if(vals[0]){db.students.push(Object.fromEntries(vals.slice(0,4).map((v,i)=>['v'+i,v])));added++}}save();openPage('students');toast('تم استيراد '+added+' طالباً')}catch{toast('تعذر قراءة ملف CSV')}};r.readAsText(f,'utf-8')}
+</script>
+</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),400)}
 function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='school-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.school||!Array.isArray(x.students))throw Error();db={...fresh(),...x};save();openPage('home');toast('تمت استعادة النسخة')}catch{toast('ملف النسخة غير صالح')}};r.readAsText(f)}
 function clearData(){if(!confirm('سيتم حذف كل البيانات من هذا الجهاز. هل أنت متأكد؟'))return;db=fresh();save();openPage('home')}
