@@ -29,8 +29,8 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
 /**
- * المحرر الشامل للامتحانات — © المهندس محمد البخيتي
- * Local WebView shell: serves the bundled web app from APK assets over a
+ * المعلم الذكي — © المهندس محمد البخيتي
+ * Android WebView shell: serves the bundled Smart Teacher app from APK assets over a
  * virtual https origin (secure context for crypto.subtle + localStorage),
  * fully offline, no INTERNET permission.
  */
@@ -209,8 +209,8 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
                 if (pm == null) return;
-                PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter("المحرر الشامل للامتحانات");
-                pm.print("المحرر الشامل للامتحانات", adapter,
+                PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter("المعلم الذكي");
+                pm.print("المعلم الذكي", adapter,
                         new PrintAttributes.Builder()
                                 .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
                                 .build());
