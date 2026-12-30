@@ -747,8 +747,8 @@ table.a4Grid tr:nth-child(even) td{background:#fbfbf7}
             <div><label>لون الخلفية</label><input id="psBg" type="color" oninput="psProp('bg',this.value)"></div>
             <div><label>الخط</label><select id="psFont" onchange="psProp('font',this.value)"><option>Traditional Arabic</option><option>Amiri</option><option>Sakkal Majalla</option><option>Tahoma</option><option>Arial</option><option>Georgia</option></select></div>
             <div><label>الشفافية</label><input id="psOpacity" type="range" min="10" max="100" oninput="psProp('opacity',Number(this.value)/100)"></div>
-            <div><label>العرض %</label><input id="psW" type="range" min="4" max="100" oninput="psProp('w',Number(this.value))"></div>
-            <div><label>الارتفاع %</label><input id="psH" type="range" min="3" max="100" oninput="psProp('h',Number(this.value))"></div>
+            <div><label>العرض %</label><input id="psW" type="range" min="4" max="100" oninput="psProp('w',Number(this.value))"><input id="psWNum" type="number" min="4" max="100" step="0.5" aria-label="العرض بالنسبة المئوية" onchange="psSetDimension('w',this.value)"></div>
+            <div><label>الارتفاع %</label><input id="psH" type="range" min="3" max="100" oninput="psProp('h',Number(this.value))"><input id="psHNum" type="number" min="3" max="100" step="0.5" aria-label="الارتفاع بالنسبة المئوية" onchange="psSetDimension('h',this.value)"></div>
           </div>
           <p>
             <button class="ghost" onclick="psFontDelta(4)">＋ تكبير الخط</button>
@@ -3423,7 +3423,7 @@ function psRender(){
   });
   $('psLayers').innerHTML=[...psLayersState].reverse().map(l=>`<div class="${l.id===psSelectedId?'on':''}" onclick="psSelect('${l.id}')"><span>${({text:'🔤',image:'🖼️',rect:'▭',circle:'⬤',line:'―',frame:'🖼️',star:'★'})[l.type]||'▭'} ${escapeHtml((l.text||l.type).slice(0,26))}</span></div>`).join('')||'<div>لا طبقات بعد</div>';
   const s=psSel();
-  if(s){$('psText').value=s.text||'';$('psSize').value=s.size;$('psRot').value=s.rot||0;$('psColor').value=/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#14532d';$('psBg').value=/^#[0-9a-f]{6}$/i.test(s.bg)?s.bg:'#ffffff';$('psFont').value=s.font;$('psOpacity').value=Math.round(s.opacity*100);$('psW').value=s.w;$('psH').value=s.h}
+  if(s){$('psText').value=s.text||'';$('psSize').value=s.size;$('psRot').value=s.rot||0;$('psColor').value=/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#14532d';$('psBg').value=/^#[0-9a-f]{6}$/i.test(s.bg)?s.bg:'#ffffff';$('psFont').value=s.font;$('psOpacity').value=Math.round(s.opacity*100);$('psW').value=s.w;$('psH').value=s.h;$('psWNum').value=Number(s.w).toFixed(1);$('psHNum').value=Number(s.h).toFixed(1)}
 }
 function psSelect(id){psSelectedId=id;psRender()}
 function psPointerDown(e,el){
@@ -3441,6 +3441,7 @@ function psPointerDown(e,el){
 }
 function psRenderLight(el,l){el.style.left=l.x+'%';el.style.top=l.y+'%';el.style.width=l.w+'%';el.style.height=l.h+'%'}
 function psProp(k,v){const s=psSel();if(!s)return;s[k]=v;psRender()}
+function psSetDimension(k,v){const s=psSel();if(!s)return;const min=k==='w'?4:3;const n=Number(v);if(!Number.isFinite(n)){psRender();return}psSnapshot();s[k]=Math.max(min,Math.min(100,n));psRender()}
 function psFontDelta(delta){const s=psSel();if(!s){msg('designerMsg','اختر طبقة نص أولاً.','err');return}psSnapshot();s.size=Math.max(10,Math.min(90,(s.size||28)+delta));psRender()}
 function psMoveLayer(dir){const i=psLayersState.findIndex(l=>l.id===psSelectedId);const j=i+dir;if(i<0||j<0||j>=psLayersState.length)return;psSnapshot();[psLayersState[i],psLayersState[j]]=[psLayersState[j],psLayersState[i]];psRender()}
 function psDuplicate(){const s=psSel();if(!s)return;psSnapshot();const c=JSON.parse(JSON.stringify(s));c.id='L'+(psSeq++);c.x+=3;c.y+=3;psLayersState.push(c);psSelectedId=c.id;psRender()}
