@@ -25,7 +25,7 @@ find "$PROJ/src" "$OUT" -name '*.java' > "$OUT/sources.txt"
 "$JAVA_HOME/bin/javac" -source 17 -target 17 -encoding UTF-8 \
   -classpath "$ANDROID_JAR" -d "$OUT/classes" @"$OUT/sources.txt"
 # 4. dex
-"$BT/d8" --lib "$ANDROID_JAR" --min-api 26 --output "$OUT/dex" \
+"$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$OUT/dex" \
   $(find "$OUT/classes" -name '*.class')
 # 5. add dex, align, sign
 cp "$OUT/unsigned.apk" "$OUT/with-dex.apk"
@@ -34,7 +34,7 @@ cp "$OUT/unsigned.apk" "$OUT/with-dex.apk"
 PW="$(grep '^password=' "$APP/developer-only/android-signing.txt" | cut -d= -f2)"
 "$BT/apksigner" sign --ks "$APP/developer-only/exam-editor-release.keystore" \
   --ks-key-alias exam-editor --ks-pass "pass:$PW" --key-pass "pass:$PW" \
-  --out "$OUT/exam-editor.apk" "$OUT/aligned.apk"
+  --out "$OUT/smart-teacher.apk" "$OUT/aligned.apk"
 "$BT/apksigner" verify --verbose --print-certs "$OUT/exam-editor.apk"
-python3 -c "import shutil;shutil.copy('$OUT/exam-editor.apk','$APP/المحرر-الشامل-للامتحانات.apk')"
+python3 -c "import shutil;shutil.copy('$OUT/exam-editor.apk','$APP/المعلم-الذكي.apk')"
 ls -lh "$OUT/exam-editor.apk"
