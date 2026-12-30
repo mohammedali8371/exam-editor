@@ -10,7 +10,7 @@ for(const x of ['الإصدار 3.3','modules33','MODULES33','BOTTOM33','rights3
  '© جميع الحقوق محفوظة للمهندس محمد البخيتي'])
   assert(html.includes(x),x);
 assert(readme.includes('الإصدار 3.3'),'readme 3.3');
-assert(manifest.includes('android:versionCode="22"')&&manifest.includes('android:versionName="4.0"'),'manifest 3.3');
+assert(manifest.includes('android:versionCode="23"')&&manifest.includes('android:versionName="4.1"'),'manifest 3.3');
 assert(!html.includes('وحدهم')&&!html.includes('وحدهن'),'بنين/بنات فقط');
 // منطق CSV: فاصلة منقوطة واقتباس
 const csvStart=html.indexOf('function parseCsv33');
